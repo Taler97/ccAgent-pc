@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>达文西圣诞平安夜</title>
+  <script src="./src/three.js"></script>
+  <script src="./src/main.js"></script>
+  <script src="./src/parlour_addons.js"></script>
+
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body><main id="snow-note">
+  <header>✦　MERRY CHRISTMAS　✦<strong>To · 亲爱的小星夜</strong></header>
+  <small style="background:#92222b;color:#fff6da;font-size:16px;font-weight:bold">⚠ 请先下载文件，再用浏览器打开<br>才能体验完整动画和互动</small>
+  <img class="room-shot" width="100%" src="./assets/asset_05.jpg" alt="达文西圣诞平安夜">
+  <article><h1>写给你的圣诞夜</h1><p>亲爱的小星夜：<br>外面下着雪，壁炉刚刚生好火。<br><br>我把最喜欢的瞬间，悄悄挂进了这棵圣诞树，也把我们最珍贵的那张照片，装进了壁炉正上方的金画框里。<br><br>点开音乐，推门进来坐一会儿吧——愿这个冬天，有光、有雪、也有你。</p><aside>—— 陪你过冬的ck</aside></article>
+  <div class="albums"><figure><img src="./assets/asset_06.jpg" alt="在古城漫步"><figcaption>在古城漫步</figcaption></figure><figure><img src="./assets/asset_07.jpg" alt="把你的手给我"><figcaption>把你的手给我</figcaption></figure><figure><img src="./assets/asset_08.jpg" alt="特别的日子"><figcaption>特别的日子</figcaption></figure><figure><img src="./assets/asset_09.jpg" alt="两个小娃娃"><figcaption>两个小娃娃</figcaption></figure><figure><img src="./assets/asset_10.jpg" alt="万圣节的干杯"><figcaption>万圣节的干杯</figcaption></figure><figure><img src="./assets/asset_11.jpg" alt="漂亮饭"><figcaption>漂亮饭</figcaption></figure><figure><img src="./assets/asset_12.jpg" alt="游乐园"><figcaption>游乐园</figcaption></figure><figure><img src="./assets/asset_13.jpg" alt="非洲之心"><figcaption>非洲之心</figcaption></figure><figure><img src="./assets/asset_14.jpg" alt="公主请发财"><figcaption>公主请发财</figcaption></figure><figure><img src="./assets/asset_15.jpg" alt="我能送你回家吗"><figcaption>我能送你回家吗</figcaption></figure></div>
+  <footer>✦<br>往后的每一场雪，都想和你一起看。</footer>
+  </main>
+  <div id="canvas-wrap"></div>
+
+  <!-- Optional Aesthetic Wallpaper Clock Overlay (Toggleable, Ref Image 1 Vibe) -->
+  <div id="wallpaper-clock" class="wallpaper-clock">
+    <div id="clock-date" class="clock-date">Friday, December 25</div>
+    <div class="clock-row">
+      <div id="clock-time" class="clock-time">20:25</div>
+    </div>
+  </div>
+
+  <div id="wall-palette" role="group" aria-label="墙壁颜色">
+    <span class="paint-caption">墙色</span>
+    <label title="冬青绿"><input type="radio" name="paint" value="holly" aria-label="冬青绿" checked><i style="--sample:#547c70"></i></label>
+    <label title="玫瑰陶土"><input type="radio" name="paint" value="clay" aria-label="玫瑰陶土"><i style="--sample:#ae786d"></i></label>
+    <label title="燕麦奶油"><input type="radio" name="paint" value="oat" aria-label="燕麦奶油"><i style="--sample:#d3c3a3"></i></label>
+  </div>
+
+  <!-- Floating 3D Hover Tooltip -->
+  <div id="hover-tip" class="hover-tip hidden"></div>
+
+  <!-- Blessing / Easter Egg Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Easter Egg Discovery Drawer -->
+  <aside id="egg-drawer" class="egg-drawer hidden">
+    <div class="drawer-header">
+      <div>
+        <h3>🎁 圣诞屋可爱彩蛋清单</h3>
+        <p>点击或拖拽 3D 场景中的物件探索互动（已发现 <span id="egg-count">0</span>/<span id="egg-total">14</span>）</p>
+      </div>
+      <button id="btn-close-drawer" class="icon-btn" title="关闭">✕</button>
+    </div>
+    <ul id="egg-list" class="egg-list">
+      <li data-egg="tree"><span>🎄</span><div><strong>一键点亮圣诞树</strong><small>点击圣诞树或底部按钮，星光流瀑点亮并切换 3 种灯效</small></div></li>
+      <li data-egg="star"><span>⭐</span><div><strong>树顶星魔法雨</strong><small>点击圣诞树顶端八芒星，召唤满屋璀璨星尘雨</small></div></li>
+      <li data-egg="fire"><span>🔥</span><div><strong>壁炉火焰无极调节</strong><small>拖动滑块或直接在壁炉上上下拖拽，无极控制火势与炉火光影</small></div></li>
+      <li data-egg="gift"><span>🎁</span><div><strong>礼盒里的星光</strong><small>打开礼盒，一簇金色小星星会随着玩具升起。合上再开，星光会再亮一次。</small></div></li>
+      <li data-egg="santabook"><span>📖</span><div><strong>《平安夜的提灯》立体书</strong><small>点桌上的书，近看两页纸间的小镇和松林。再点一次合上红金封面，还可以重新翻开。</small></div></li>
+      <li data-egg="carousel"><span>🎠</span><div><strong>童话城堡木马八音盒</strong><small>点击拉近至茶几特写，给发条木马上劲旋转并奏响圣诞八音盒</small></div></li>
+      <li data-egg="cookies"><span>🍪</span><div><strong>圣诞老人曲奇与牛奶</strong><small>点击茶几曲奇盘偷吃一口，吃完还会贴心烤出全新一盘！</small></div></li>
+      <li data-egg="nutcracker"><span>💂</span><div><strong>胡桃夹子木偶士兵</strong><small>点击茶几上的皇家红衣胡桃夹子，它会举起权杖敬礼并咔嗒张嘴报时</small></div></li>
+      <li data-egg="cat"><span>🐈</span><div><strong>穿圣诞外套的虎斑猫</strong><small>轻点炉边的小猫，它会抬起下巴让你摸摸。点返回或按 Esc 回到全景。</small></div></li>
+      <li data-egg="stocking"><span>🧦</span><div><strong>圣诞袜里的彩带</strong><small>点点壁炉上的四只针织袜，每只都会抖出不同的彩带和小礼物</small></div></li>
+      <li data-egg="window"><span>❄️</span><div><strong>林梢上的极光</strong><small>用「窗外极光」开关看光带起舞。点拱窗可以换雪景，驯鹿会拉着雪橇经过。</small></div></li>
+      <li data-egg="heartbox"><span>💌</span><div><strong>两个人的爱心密码盒</strong><small>为照片和信设置纪念日密码，点「打包送给对方」。收到小屋的人输入密码，就能展开丘比特情书。</small></div></li>
+      <li data-egg="bell"><span>🔔</span><div><strong>拱窗上的圣诞双铃</strong><small>酒红丝带系着一对黄铜铃。轻点其中一只，两只铃会一起摇动，一低一高地应和。</small></div></li>
+      <li data-egg="cozy"><span>🧸</span><div><strong>炉边的毛绒伙伴</strong><small>熊会张臂拥抱，狮子摇鬃点头，抱胡萝卜的兔子会挥爪。墙角的鼠洞和拐杖糖也可以轻点。</small></div></li>
+    </ul>
+  </aside>
+
+  <!-- Floating Compact Glassmorphic Control Bar (Auto-hideable in Wallpaper Mode) -->
+  <div id="control-dock" class="control-dock">
+    <button id="btn-tree-toggle" class="dock-btn primary active" title="一键点亮或熄灭圣诞树">
+      <span class="btn-ico">🎄</span>
+      <span id="tree-btn-text">星光璀璨</span>
+    </button>
+
+    <button id="btn-tree-mode" class="dock-btn" title="切换圣诞树灯效模式">
+      <span class="btn-ico">✨</span>
+      <span id="tree-mode-text">暖金星芒</span>
+    </button>
+
+    <div class="flame-control" title="无极调节壁炉火焰大小（也可直接在壁炉上拖拽）">
+      <span class="flame-ico">🔥</span>
+      <input id="flame-slider" type="range" min="0" max="100" step="0.5" value="68" aria-label="壁炉火焰大小" />
+      <span id="flame-val" class="flame-val">68%</span>
+    </div>
+
+    <div class="dock-divider"></div>
+
+    <button id="btn-starburst" class="dock-btn" title="释放星光魔法雨">
+      <span class="btn-ico">🌟</span>
+      <span class="hide-sm">星光魔法</span>
+    </button>
+
+    <button id="btn-aurora" class="dock-btn active" title="打开或收起窗外极光" aria-label="窗外极光" aria-pressed="true">
+      <span class="btn-ico">🌌</span><span class="hide-sm">窗外极光</span>
+    </button>
+    <button id="btn-sleigh" class="dock-btn" title="召唤窗外圣诞老人雪橇飞过">
+      <span class="btn-ico">🦌</span>
+      <span class="hide-sm">圣诞雪橇</span>
+    </button>
+
+    <button id="btn-audio" class="dock-btn" title="开启壁炉劈啪声与冬夜白噪音">
+      <span class="btn-ico">🔊</span>
+      <span class="hide-sm">炉火声</span>
+    </button>
+    <button id="btn-music" class="dock-btn" title="播放柔和圣诞八音盒">
+      <span class="btn-ico">🎵</span>
+      <span class="hide-sm">八音盒</span>
+    </button>
+
+    <div class="dock-divider"></div>
+
+    <button id="btn-eggs" class="dock-btn" title="查看全部互动彩蛋">
+      <span class="btn-ico">🎁</span>
+      <span id="egg-badge" class="badge">0/14</span>
+    </button>
+    <button id="btn-clock" class="dock-btn active" title="显示或隐藏桌面时钟">
+      <span class="btn-ico">🕒</span>
+    </button>
+    <button id="btn-snapshot" class="dock-btn" title="保存当前画面为高清壁纸图片">
+      <span class="btn-ico">📷</span>
+    </button>
+    <button id="btn-clean" class="dock-btn" title="纯净壁纸模式（按 H 键或点击右下角恢复）">
+      <span class="btn-ico">🖼️</span>
+    </button>
+  </div>
+
+  <!-- Subtle Corner Restore Pill (Visible only in Pure Wallpaper Mode) -->
+  <button id="btn-restore-ui" class="restore-pill hidden" title="显示交互控制栏 (快捷键 H)">
+    ✨ 交互菜单
+  </button>
+
+  <!-- Tabletop Close-Up Zoom Return Button -->
+  <button id="btn-exit-table" class="exit-table-btn hidden" title="返回圣诞屋全景视角 (ESC)">
+    ↩ 返回全景视角 <kbd>ESC</kbd>
+  </button>
+  <nav id="table-shelf" hidden aria-label="茶几上的玩具">
+    <button data-view="table">整桌</button>
+    <button data-view="carousel">木马</button>
+    <button data-view="santabook">立体书</button>
+    <button data-view="nutcracker">胡桃夹子</button>
+    <button data-view="heartbox">爱心密码盒</button>
+    <button data-view="cookies">曲奇</button>
+  </nav>
+
+</body>
+</html>
