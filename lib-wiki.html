@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>锂离子电池材料 · 知识树</title>
+<style>
+:root{
+  --bg:#ffffff;--panel:#fafafb;--line:#e5e5e9;--ink:#17171a;--mut:#6a6a73;
+  --brand:#4b3fe3;--soft:#f3f3ff;--warn-bg:#fdf8ee;--warn:#c98a1e;
+  --ok:#0f766e;--ok-line:#27d2bf;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141416;--panel:#1b1b1e;--line:#2c2c31;--ink:#e8e8ea;--mut:#9a9aa3;
+  --soft:#20203a;--warn-bg:#2a2318;--warn:#e0a33e;--ok:#6ee7d7;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--panel);padding:22px 14px 40px}
+.brand{font-weight:600;font-size:14px;letter-spacing:.02em;padding:0 8px}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:11.5px;margin-top:2px;letter-spacing:0}
+#q{width:100%;margin:14px 0 6px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:13px var(--sans);outline:none}
+#q:focus{border-color:var(--brand)}
+#hits{font-size:11.5px;color:var(--mut);padding:0 8px 6px;min-height:16px}
+.tree{font-size:13.5px}
+.tree ul{list-style:none;margin:0;padding-left:11px}
+.tree>ul{padding-left:0}
+.tree .g{display:block;padding:8px 8px 3px;font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.tree a{display:block;padding:4px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.5}
+.tree a:hover{background:var(--line)}
+.tree a.on{background:var(--soft);color:var(--brand);font-weight:600}
+.tree a .n{color:var(--mut);font-size:11px;font-family:var(--mono);margin-right:5px}
+.tree a.on .n{color:var(--brand)}
+main{padding:30px 44px 100px;min-width:0}
+.wrap{max-width:830px;margin:0 auto}
+.crumb{font-size:12.5px;color:var(--mut);margin-bottom:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumb b{color:var(--ink);font-weight:500}
+article{display:none}
+article.on{display:block}
+h1{font-size:25px;line-height:1.35;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+h1 .num{color:var(--mut);font-weight:400;font-size:16px;font-family:var(--mono);margin-right:9px}
+.lead{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+h2{font-size:16px;margin:30px 0 8px;font-weight:600}
+h3{font-size:14px;margin:20px 0 4px;font-weight:600;color:var(--mut)}
+p{margin:11px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--panel);font-weight:600;white-space:nowrap}
+.note{border-left:3px solid var(--brand);background:var(--soft);padding:10px 14px;margin:16px 0;font-size:13.5px;border-radius:0 6px 6px 0}
+.warn{border-left:3px solid var(--warn);background:var(--warn-bg);padding:10px 14px;margin:16px 0;font-size:13.5px;border-radius:0 6px 6px 0}
+.pg{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--mut);white-space:nowrap;vertical-align:1px}
+.wl{color:var(--brand);text-decoration:none;border-bottom:1px dotted var(--brand)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid var(--line);color:var(--mut);margin-right:5px;white-space:nowrap}
+.tag.k{color:var(--ok);border-color:var(--ok-line)}
+.tag.d{color:var(--warn);border-color:var(--warn)}
+.toolbar{position:fixed;right:24px;bottom:24px;display:flex;gap:8px}
+.toolbar button{border:1px solid var(--line);background:var(--bg);color:var(--mut);font:12px var(--sans);padding:7px 12px;border-radius:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.toolbar button:hover{color:var(--brand);border-color:var(--brand)}
+#doc.all article{display:block;padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  main{padding:24px 20px 80px}
+}
+@media print{
+  .side,.toolbar{display:none}
+  .app{display:block}
+  article{display:block!important;page-break-inside:avoid;padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
+  article:first-of-type{border-top:0}
+  .crumb{display:none}
+  main{padding:0}
+  body{font-size:11pt}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">锂离子电池材料<small>《新能源材料》3.2–3.7 · 知识树</small></div>
+  <input id="q" type="search" placeholder="检索条目…" autocomplete="off">
+  <div id="hits"></div>
+  <nav class="tree" id="tree"><ul></ul></nav>
+</aside>
+<main>
+  <div class="wrap">
+    <div class="crumb" id="crumb"></div>
+    <div id="doc">
+<article id="ov" data-num="" data-path="总览" data-title="阅读说明">
+<h1>锂离子电池材料 · 知识树</h1>
+<p class="lead">《新能源材料》3.2–3.7，书内 pp.56–84。按七个层级组织，目录固定在左侧。</p>
+
+<p>这一章的核心不是“锂很活泼”，而是<b>让 Li⁺ 在两个稳定的主体骨架之间往返</b>：充电时从正极脱出、进入负极；放电时反向。正极提供锂源和高电位，负极提供低电位和嵌锂空间，电解质负责导离子，隔膜负责物理隔离。材料选择都围绕这条“摇椅”展开。</p>
+
+<h2>七层结构</h2>
+<table>
+<tr><th>层</th><th>回答的问题</th><th>本章对应</th></tr>
+<tr><td>1 工作原理</td><td>Li⁺ 与电子怎样移动</td><td>总反应、半反应、摇椅机制、优点与结构</td></tr>
+<tr><td>2 功能位拆解</td><td>每个部件有哪些材料、优缺点和指标</td><td>负极、正极、电解质、隔膜</td></tr>
+<tr><td>3 构效关系</td><td>结构怎样决定容量、电压与寿命</td><td>嵌入/合金/转换机制，层状/尖晶石/橄榄石</td></tr>
+<tr><td>4 核心矛盾</td><td>材料演进在权衡什么</td><td>能量↔安全、容量↔寿命、低温↔安全等</td></tr>
+<tr><td>5 制造与回收</td><td>材料怎么制备，电芯怎么造与回收</td><td>本章只有材料制备；无电芯制造与回收专节</td></tr>
+<tr><td>6 应用前景</td><td>不同应用怎样牵引材料</td><td>高能量、高功率、长寿命、微型化等方向</td></tr>
+<tr><td>7 未涵盖</td><td>书上有但前六层装不下的内容</td><td>基本概念、表征线索、课后习题与参考文献</td></tr>
+</table>
+
+<h2>来源与标注</h2>
+<p>原件为 29 页扫描 PDF，已逐页中文 OCR。页码按书内页码标注，如 <span class="pg">p.66</span>。OCR 对上下标、化学式和表格列的对齐可能有误；凡数值无法可靠辨认处标 <span class="tag d">待核实</span>，不以常识偷偷补齐。<span class="tag k">主流</span>表示教材明确或语境上为当时商用方案，不代表 2026 年最新产业格局。</p>
+
+<div class="note">本章出版语境早于当前高镍、硅碳和固态电池的大规模产业化。它适合建立“材料家族与失效机制”的框架，不宜把书中的市场判断当作今天的份额数据。</div>
+
+<p>建议入口：<a class="wl" href="#p1">1 工作原理</a> · <a class="wl" href="#neg">2.1 负极</a> · <a class="wl" href="#pos">2.2 正极</a> · <a class="wl" href="#ely">2.3 电解质</a> · <a class="wl" href="#c4">4 核心矛盾</a> · <a class="wl" href="#g2">课后习题</a></p>
+</article>
+
+<article id="p1" data-num="1" data-path="工作原理" data-title="摇椅机制与总反应">
+<h1><span class="num">1</span>摇椅机制与总反应</h1>
+<p class="lead">储能型、可逆嵌入器件；Li⁺ 在两种主体材料之间往返。<span class="pg">p.56</span></p>
+
+<h2>总反应（以 LiCoO₂ / 石墨为例）</h2>
+<div class="note" style="font-size:14.5px">LiCoO₂ + C &nbsp;⇌&nbsp; Li₁₋ₓCoO₂ + LiₓC</div>
+
+<table>
+<tr><th>电极</th><th>充电</th><th>放电</th></tr>
+<tr><td>正极</td><td>LiCoO₂ → Li₁₋ₓCoO₂ + xLi⁺ + xe⁻</td><td>Li₁₋ₓCoO₂ + xLi⁺ + xe⁻ → LiCoO₂</td></tr>
+<tr><td>负极</td><td>C + xLi⁺ + xe⁻ → LiₓC</td><td>LiₓC → C + xLi⁺ + xe⁻</td></tr>
+</table>
+
+<h2>主体骨架为什么重要</h2>
+<p>正极与负极都不是简单的“锂仓库”，而是带有可占据空位的嵌入化合物。空位可以组成一维、二维或三维通道；Li⁺ 进入和离开时，主体骨架应尽量保持原结构。若每循环都大幅重建骨架，就会伴随体积变化、相变、粉化或副反应，容量与寿命随之下降。</p>
+
+<div class="note">判据只有一句：<b>锂在主体中可逆嵌入/脱出，主体本身尽量不变。</b>这句话同时解释了石墨、LiCoO₂ 的成功，以及合金、转换型材料为什么容量高却更难稳定。</div>
+</article>
+
+<article id="p2" data-num="1.1" data-path="工作原理" data-title="充放电方向">
+<h1><span class="num">1.1</span>充放电方向</h1>
+<p class="lead">充电把锂从正极搬到负极，放电搬回来。<span class="pg">p.56</span></p>
+
+<h2>充电</h2>
+<ul>
+<li>正极 LiCoO₂ 失电子，Co 的平均氧化态升高，Li⁺ 脱出。</li>
+<li>Li⁺ 经电解质：<b>从正极 → 负极</b>。</li>
+<li>电子不能穿过电解质，经外电路：<b>从正极 → 负极</b>。</li>
+<li>负极石墨得电子，Li⁺ 嵌入层间，形成 LiₓC。</li>
+</ul>
+
+<h2>放电</h2>
+<ul>
+<li>负极 LiₓC 失电子，Li⁺ 脱出。</li>
+<li>Li⁺ 经电解质：<b>从负极 → 正极</b>。</li>
+<li>电子经外电路：<b>从负极 → 正极</b>，对外做功。</li>
+<li>正极得电子，Li⁺ 回到 Li₁₋ₓCoO₂ 骨架。</li>
+</ul>
+
+<div class="note">与 Ni/MH 对照：两边电子的外电路方向相同；区别在载流子与电解液。锂电搬运 Li⁺，必须用非水体系；Ni/MH 搬运氢，使用 KOH 水溶液。</div>
+</article>
+
+<article id="p3" data-num="1.2" data-path="工作原理" data-title="特点与电芯结构">
+<h1><span class="num">1.2</span>特点与电芯结构</h1>
+<p class="lead">高电压来自正负极电位差，高能量来自容量与电压共同作用。<span class="pg">pp.56–57</span></p>
+
+<h2>教材列出的主要优点</h2>
+<ul>
+<li><b>工作电压高</b>：约 3.6 V，约相当于 3 节 Ni-Cd 或 Ni/MH 单体串联。</li>
+<li><b>能量密度高</b>：当时质量比能量可达约 180 W·h/kg，教材称其约为镍镉的 4 倍、镍氢的 2 倍。</li>
+<li><b>循环寿命长</b>：教材以 SONY 18650 为例，1000 次循环后容量保持率约 85%。</li>
+<li><b>无记忆效应、自放电低</b>：可随时充放电；自放电具体数字 OCR 不清，<span class="tag d">待核实</span>。</li>
+<li><b>不含 Cd、Pb 等有毒重金属</b>：教材据此称其为绿色电源；这不等于无需回收。</li>
+</ul>
+
+<h2>基本组成</h2>
+<p>正极、负极、电解质、隔膜、正负极引线，以及壳体与安全部件。教材图中还出现 PTC、安全阀、绝缘层等结构。形态包括圆柱、方形、扣式与聚合物软包；软包使用铝塑膜外包装，形状设计更灵活。</p>
+
+<div class="warn">教材列出的能量转换效率及与 Ni/MH、Ni-Cd 的对比数字存在 OCR 识别疑点，本页不列具体百分比；如需引用，请回看原书表 3-2。</div>
+</article>
+
+<article id="p4" data-num="1.3" data-path="工作原理" data-title="与相近器件的区分">
+<h1><span class="num">1.3</span>与相近器件的区分</h1>
+<p class="lead">三个名字很像，储锂机制并不相同。</p>
+
+<table>
+<tr><th>器件</th><th>核心差异</th><th>最容易混的点</th></tr>
+<tr><td>金属锂二次电池</td><td>负极直接使用金属锂，沉积/剥离时易长枝晶</td><td>“锂离子电池”商用石墨负极通常不含金属锂单质</td></tr>
+<tr><td>锂一次电池</td><td>只能放电，不能可逆充电</td><td>同样含锂，但不是摇椅式可逆循环</td></tr>
+<tr><td>Ni/MH 电池</td><td>载流子为氢/OH⁻ 体系，KOH 水溶液，约 1.2 V</td><td>都为二次电池，但电解质、电压与储荷机制不同</td></tr>
+<tr><td>超级电容器</td><td>以界面储能为主，功率高、能量低</td><td>教材用其高功率对照锂电的高能量优势</td></tr>
+</table>
+
+<p>合金与转换型负极虽然用于锂离子电池，但反应机制已超出简单嵌入，详见 <a class="wl" href="#s-neg">3.1 三种储锂机制</a>。</p>
+</article>
+
+<article id="f0" data-num="2" data-path="功能位拆解" data-title="功能位总览">
+<h1><span class="num">2</span>功能位拆解</h1>
+<p class="lead">四个关键功能位，每个都单独看材料、指标与失效。</p>
+
+<table>
+<tr><th>功能位</th><th>教材语境的主流方案</th><th>备选或发展方向</th><th>核心难题</th></tr>
+<tr><td><a class="wl" href="#neg">负极</a></td><td>石墨化碳</td><td>硬碳、Si 基、Li₄Ti₅O₁₂、转换型材料</td><td>容量、首效、寿命与安全的平衡</td></tr>
+<tr><td><a class="wl" href="#pos">正极</a></td><td>LiCoO₂</td><td>LiNiO₂ 系、三元、尖晶石锰、LiFePO₄</td><td>高电位下的结构与界面稳定</td></tr>
+<tr><td><a class="wl" href="#ely">电解质</a></td><td>LiPF₆ + 混合碳酸酯</td><td>功能添加剂、凝胶、全固态聚合物、离子液体</td><td>导离子、成膜、耐压、低温与阻燃</td></tr>
+<tr><td><a class="wl" href="#sep">隔膜</a></td><td>PE / PP 聚烯烃微孔膜</td><td>耐热、润湿性改性与新型膜</td><td>造孔一致性与耐热安全</td></tr>
+</table>
+
+<div class="note">锂电与 Ni/MH 的一个根本差别：锂电负极电位接近金属锂，在水溶液中不稳定，所以必须使用非水电解质；这也把“SEI 膜”推成了全章反复出现的关键词。</div>
+</article>
+
+<article id="neg" data-num="2.1" data-path="功能位拆解/负极" data-title="总览与选用指标">
+<h1><span class="num">2.1</span>负极：总览与选用指标</h1>
+<p class="lead">低电位只是入门条件，真正难的是可逆、稳定、能成膜。<span class="pg">p.58</span></p>
+
+<h2>教材要求，按功能归成五组</h2>
+<table>
+<tr><th>指标组</th><th>具体要求</th><th>不达标的表现</th></tr>
+<tr><td>电位</td><td>氧化还原电位尽量低、接近金属锂；随嵌锂量变化尽量小</td><td>电芯电压低，或充放电电压平台不稳</td></tr>
+<tr><td>容量</td><td>大量锂可逆嵌入/脱出</td><td>比容量低，或首圈损失大</td></tr>
+<tr><td>结构</td><td>嵌脱锂过程中主体结构不变或变化很小</td><td>相变、膨胀、粉化，循环衰减</td></tr>
+<tr><td>传输</td><td>电子电导率与离子电导率好，Li⁺ 扩散系数大</td><td>极化大，不能大电流或快速充电</td></tr>
+<tr><td>界面与工程</td><td>能形成稳定 SEI；成膜后化学稳定；便宜、环保</td><td>持续消耗电解液和活性锂，内阻上升、成本过高</td></tr>
+</table>
+
+<h2>候选材料定位</h2>
+<table>
+<tr><th>材料</th><th>优点</th><th>缺点</th><th>定位</th></tr>
+<tr><td>石墨 / MCMB</td><td>电位低、平台平、结构稳定、成本与工艺成熟</td><td>理论容量仅 372 mA·h/g；对溶剂与 SEI 敏感</td><td><span class="tag k">主流</span></td></tr>
+<tr><td>硬碳</td><td>可逆容量可达约 400–1000 mA·h/g，堆积密度较高</td><td>首次效率常低于 85%，电压滞后与工艺窗口复杂</td><td>方向</td></tr>
+<tr><td>Si 基</td><td>理论容量最高约 4200 mA·h/g，电位低于 0.5 V，资源丰富</td><td>约 300% 体积变化、粉化、SEI 反复重建</td><td>高容量方向</td></tr>
+<tr><td>Li₄Ti₅O₁₂</td><td>约 1.5 V 平台、结构变化小、高倍率、长寿命、较安全</td><td>容量约 140–167 mA·h/g，电位高导致电芯能量密度低</td><td>功率/寿命方向</td></tr>
+<tr><td>合金与转换型</td><td>容量远超石墨，材料选择多</td><td>体积变化、首效、团聚、工作电位偏高</td><td>研究</td></tr>
+</table>
+</article>
+
+<article id="neg-carbon" data-num="2.1.1" data-path="功能位拆解/负极" data-title="石墨与热解碳">
+<h1><span class="num">2.1.1</span>石墨与热解碳</h1>
+<p class="lead">石墨胜在可逆嵌入，碳材料的差别在层序、缺陷与表面。<span class="pg">pp.60–63</span></p>
+
+<table>
+<tr><th>材料</th><th>结构特征</th><th>优点</th><th>缺点</th></tr>
+<tr><td>石墨 / Li-GIC</td><td>Li⁺ 进入石墨烯层间，最终形成 LiC₆；存在分阶嵌入</td><td>理论容量 372 mA·h/g，低电位、平台平稳、循环可逆</td><td>PC 等溶剂会共嵌入并破坏石墨层；必须建立稳定 SEI</td></tr>
+<tr><td>MCMB</td><td>中间相沥青形成球形碳，表面光滑，石墨化程度高</td><td>堆积与涂布性能好，可逆容量约 300–320 mA·h/g，首效约 90%–93%</td><td>容量没有突破石墨上限；织构与性能强烈依赖热处理</td></tr>
+<tr><td>软碳</td><td>高温后可石墨化，层序较易调整</td><td>结构与电位可调，原料路线多</td><td>教材指出当时尚未得到广泛应用</td></tr>
+<tr><td>硬碳</td><td>即使到石墨化温度仍保持无序，含大量缺陷与微孔</td><td>容量可超过石墨，约 400–1000 mA·h/g</td><td>首效低、不可逆容量大，电压曲线与石墨不同</td></tr>
+</table>
+
+<h2>EC 与 PC 的关键差别</h2>
+<p>PC 体系中，溶剂化 Li⁺ 会携带 PC 共嵌入石墨层间，造成石墨剥离，电池无法正常循环。EC 能在石墨表面形成较稳定 SEI，阻挡溶剂继续进入，使石墨可逆工作。SONY 早期采用无序碳，也与避开 PC 共嵌入问题有关。</p>
+
+<div class="note"><b>选材逻辑</b>：负极不是脱离电解液单独选的。同一种石墨，在 PC 与 EC 体系中可以一个失效、一个可用；“材料—电解液—SEI”必须作为一个整体评价。</div>
+</article>
+
+<article id="neg-alloy" data-num="2.1.2" data-path="功能位拆解/负极" data-title="金属锂与合金负极">
+<h1><span class="num">2.1.2</span>金属锂与合金负极</h1>
+<p class="lead">高容量的代价从枝晶变成了体积变化。<span class="pg">pp.59–60</span></p>
+
+<table>
+<tr><th>路线</th><th>优点</th><th>主要问题</th><th>教材中的改进思路</th></tr>
+<tr><td>金属锂</td><td>比容量极高、电位最低</td><td>反复沉积形成枝晶，软短路易转硬短路，可能热失控甚至起火爆炸</td><td>被摇椅式设计与碳负极取代，负极不再必须含锂</td></tr>
+<tr><td>Li-Al / Li-Si / Li-Sn 等合金</td><td>可储存大量锂，容量高</td><td>深度嵌脱锂造成巨大膨胀收缩，颗粒粉化脱落</td><td>活性相分散于非活性基体、导电聚合物或稳定网络中</td></tr>
+<tr><td>双活性合金</td><td>两种元素在不同电位反应，可相互缓冲</td><td>非活性部分降低容量；效率与寿命仍需改善</td><td>SnSb、SnAg、AgSi 等金属间化合物</td></tr>
+<tr><td>锡基复合氧化物</td><td>玻璃态 Sn 基材料曾实现约 550 mA·h/g、约 300 周循环</td><td>首圈形成 Li₂O 等带来不可逆损失，机制复杂</td><td>利用无定形 Li₂O 等缓冲体积变化</td></tr>
+</table>
+
+<h2>纳米化为什么不是万能答案</h2>
+<p>纳米颗粒能缩短扩散距离、减小局部应力，教材中纳米 Sn 基或 Si 基复合确实改善循环。但纳米材料比表面积大、表面能高，会发生<b>电化学团聚</b>；首圈副反应更多，SEI 在循环中不断破坏与重建，库仑效率难以提高。</p>
+
+<div class="note">因此教材最后落到结构设计：用稳定碳材料把小尺寸合金包起来，形成核壳或复合结构，同时约束体积变化与界面副反应。</div>
+</article>
+
+<article id="neg-si" data-num="2.1.3" data-path="功能位拆解/负极" data-title="Si 基负极">
+<h1><span class="num">2.1.3</span>Si 基负极</h1>
+<p class="lead">本章容量上限最高、失效链条也最完整的一种负极。<span class="pg">p.64</span></p>
+
+<h2>优点</h2>
+<ul>
+<li>可形成 Li₁₂Si₇、Li₁₃Si₄、Li₂₂Si₅ 等系列合金，教材给出的最高容量约 <b>4200 mA·h/g</b>。</li>
+<li>嵌锂电位低于约 0.5 V，与电解液反应活性相对较低。</li>
+<li>硅资源丰富，具备成本与供应优势。</li>
+</ul>
+
+<h2>失效链</h2>
+<p><b>大量嵌锂 → 约 300% 体积膨胀 → 颗粒开裂与粉化 → 电接触丧失 → 新鲜表面反复形成 SEI → 活性锂与电解液持续消耗 → 容量快速衰减。</b></p>
+
+<h2>材料手段</h2>
+<table>
+<tr><th>手段</th><th>解决什么</th><th>仍然付出什么</th></tr>
+<tr><td>纳米化</td><td>缩短 Li⁺ 扩散路径，减小单颗粒应力</td><td>比表面增大、团聚、首效下降</td></tr>
+<tr><td>硅—石墨复合</td><td>石墨提供导电与骨架，缓冲整体膨胀</td><td>硅比例过高仍破坏循环，容量被石墨稀释</td></tr>
+<tr><td>碳包覆 / 核壳</td><td>维持电接触，稳定表面并约束颗粒</td><td>包覆完整性与制备一致性难度提高</td></tr>
+<tr><td>预留孔隙</td><td>给膨胀留空间，降低颗粒间挤压</td><td>压实密度和体积能量密度下降</td></tr>
+</table>
+
+<div class="note">评价 Si 基材料不能只看“首圈容量多少”，至少要同时问：<b>首效、循环保持率、库仑效率、膨胀率和压实密度</b>。</div>
+</article>
+
+<article id="neg-other" data-num="2.1.4" data-path="功能位拆解/负极" data-title="转换型、LTO 与硫化物">
+<h1><span class="num">2.1.4</span>转换型、Li₄Ti₅O₁₂ 与硫化物</h1>
+<p class="lead">三类材料分别代表转换反应、稳定嵌入和多机制储锂。<span class="pg">pp.63–64</span></p>
+
+<table>
+<tr><th>材料</th><th>机制与优点</th><th>缺点 / 瓶颈</th></tr>
+<tr><td>过渡金属氧化物 MO</td><td>转换反应生成纳米 M + Li₂O 复合物；容量可达约 700–1000 mA·h/g，纳米尺度有利于动力学</td><td>平均工作电压常超过 1.8 V，作为负极会显著拉低电芯电压；首圈损失与滞后明显</td></tr>
+<tr><td>RuO₂ 等</td><td>电子电导较高时，教材报道首效可达 98%、可逆容量约 1100 mA·h/g</td><td>贵金属成本与电位问题，难以直接产业化</td></tr>
+<tr><td>Li₄Ti₅O₁₂</td><td>尖晶石嵌入，约 1.5 V 平台；结构变化小，高倍率、长寿命、安全性较好</td><td>可逆容量约 140–167 mA·h/g；高电位使全电池能量密度下降</td></tr>
+<tr><td>二元金属硫化物</td><td>理论容量与能量密度高，导电性较好、价廉、合成路线多</td><td>可能经嵌入、转换或进一步合金化，体积与界面稳定问题复杂</td></tr>
+</table>
+
+<div class="note">转换反应式可写为 <b>MO + 2Li⁺ + 2e⁻ ⇌ M + Li₂O</b>。教材强调，生成的 M 与 Li₂O 尺寸可小于 5 nm，这使本来室温活性很低的体相 Li₂O 能参与纳米复合体系中的反应。</div>
+</article>
+
+<article id="pos" data-num="2.2" data-path="功能位拆解/正极" data-title="总览与选用指标">
+<h1><span class="num">2.2</span>正极：总览与选用指标</h1>
+<p class="lead">正极既是锂源，又决定电芯电压上限；越往高电位走，界面越难稳定。<span class="pg">pp.64–65</span></p>
+
+<h2>选用指标</h2>
+<ul>
+<li><b>电位高且随组成变化小</b>：相对 Li/Li⁺ 电位越高，电芯电压越高；平台平稳才便于使用。</li>
+<li><b>可逆嵌锂量大</b>：理论容量高还不够，要能在允许电压窗口内可逆释放。</li>
+<li><b>主体结构稳定</b>：脱锂后不能发生不可逆相变、层坍塌或明显粉化。</li>
+<li><b>电子与离子传输好</b>：降低极化，支持倍率充放电。</li>
+<li><b>高电位界面稳定</b>：不易氧化电解液、溶出金属或释放晶格氧。</li>
+<li><b>便宜、低毒、易制备</b>：决定能否规模化。</li>
+</ul>
+
+<h2>三种主要骨架</h2>
+<table>
+<tr><th>结构</th><th>代表</th><th>优点</th><th>共同短板</th></tr>
+<tr><td>层状 LiMO₂</td><td>LiCoO₂、LiNiO₂、NCM/NCA</td><td>容量与能量密度较高，锂离子沿层间传输</td><td>深度脱锂时结构与热稳定性下降</td></tr>
+<tr><td>尖晶石 LiM₂O₄</td><td>LiMn₂O₄</td><td>三维 Li⁺ 通道、成本低、功率性能好</td><td>Mn³⁺ 的 Jahn–Teller 效应与 Mn 溶出</td></tr>
+<tr><td>橄榄石 LiMPO₄</td><td>LiFePO₄</td><td>聚阴离子骨架稳定、热稳定、成本低</td><td>电子电导与离子传输低，电压/容量受限</td></tr>
+</table>
+
+<div class="note">正极评价必须同时写“理论容量、实际可用容量、电压窗口、循环与热稳定”。例如 LiCoO₂ 理论约 274 mA·h/g，但实际只取约 130–150，并不是材料浪费，而是为避免深度脱锂后的失控。</div>
+</article>
+
+<article id="pos-lco" data-num="2.2.1" data-path="功能位拆解/正极" data-title="LiCoO₂">
+<h1><span class="num">2.2.1</span>LiCoO₂：层状标杆</h1>
+<p class="lead">结构清楚、工艺成熟，但容量利用率被安全性强行限制。<span class="pg">p.66</span></p>
+
+<h2>结构与性能</h2>
+<ul>
+<li>层状 α-NaFeO₂ 型结构，R-3m；氧按 ABCABC 堆垛，Li 位于 3a，Co 位于 3b，O 位于 6c。</li>
+<li>晶格参数教材给出 a ≈ 2.82 Å、c ≈ 14.06 Å。</li>
+<li>理论容量约 274 mA·h/g；实际控制在约 Li₀.₅CoO₂ 的范围，容量约 130–150 mA·h/g。</li>
+</ul>
+
+<h2>为什么不能把锂全部脱出来</h2>
+<p>深度脱锂后的 Li₁₋ₓCoO₂ 氧化性显著增强，会氧化分解电解液、腐蚀集流体，并可能经历不可逆结构相变。也就是说，<b>限制它的不是“还能不能脱锂”，而是“脱完之后结构和界面还能不能回来”</b>。</p>
+
+<h2>两类改性</h2>
+<table>
+<tr><th>手段</th><th>作用</th><th>教材中的结论</th></tr>
+<tr><td>表面包覆</td><td>隔绝高氧化性表面与电解液，抑制析氧和表面副反应</td><td>研究过 SnO₂、Al₂O₃、TiO₂、ZrO₂、LiAlO₂、AlPO₄；教材认为 AlPO₄ 对兼顾容量与循环较有效</td></tr>
+<tr><td>AlPO₄ 包覆</td><td>高电压下稳定相结构</td><td>可抑制 4.4 V 时单斜相—六方相转变</td></tr>
+<tr><td>掺杂</td><td>稳定晶格、抑制 Co 溶解、调整电导</td><td>Mn、Al 等可改善稳定性；Mg 提高电导但不一定改善倍率</td></tr>
+</table>
+
+<div class="warn">掺杂提高电子电导，并不自动等于倍率提高；还要看离子通道、界面膜和颗粒接触。这个逻辑在 LiFePO₄ 的 Cr 掺杂反例中更直观。</div>
+</article>
+
+<article id="pos-lno" data-num="2.2.2" data-path="功能位拆解/正极" data-title="LiNiO₂ 与 NCA">
+<h1><span class="num">2.2.2</span>LiNiO₂ 与 NCA</h1>
+<p class="lead">容量比 LiCoO₂ 更有潜力，但计量、混排和热稳定性更难。<span class="pg">pp.66–67</span></p>
+
+<table>
+<tr><th>材料</th><th>优点</th><th>缺点</th><th>改进</th></tr>
+<tr><td>LiNiO₂</td><td>与 LiCoO₂ 同属层状结构，实际容量可达约 150–200 mA·h/g</td><td>化学计量难制备；Ni²⁺ 易进入 Li 位造成阳离子混排；NiO₆ 八面体扭曲；充电态热稳定与安全性较差</td><td>Co、Al、Mg、Ti、Mn、Ga 等部分替代 Ni，稳定结构与界面</td></tr>
+<tr><td>LiNi₁₋ₓCoₓO₂</td><td>Co 替代改善结构有序性与部分循环性能</td><td>常温循环后阻抗上升；高温下容量衰减仍快</td><td>继续引入 Al、Mg、Ti 等</td></tr>
+<tr><td>NCA：LiNi₀.₈Co₀.₁₅Al₀.₀₅O₂</td><td>高镍提供容量，Co/Al 用于稳定结构；教材记载已有小批量生产</td><td>循环中可能出现 Ni—Co—O 相分离，电极阻抗升高</td><td>控制相组成与表面稳定</td></tr>
+</table>
+
+<div class="note">构效抓手：<b>Ni 负责容量，Co/Al 负责把高镍骨架稳住</b>。镍含量提高并不只带来容量，还同时带来混排、表面反应与热稳定问题。</div>
+</article>
+
+<article id="pos-mn" data-num="2.2.3" data-path="功能位拆解/正极" data-title="锰基层状与尖晶石">
+<h1><span class="num">2.2.3</span>锰基：LiMnO₂ 与 LiMn₂O₄</h1>
+<p class="lead">锰便宜、丰富，但 Mn³⁺ 的 Jahn–Teller 效应贯穿两条路线。<span class="pg">pp.67–69</span></p>
+
+<table>
+<tr><th>材料</th><th>结构与优点</th><th>主要失效</th></tr>
+<tr><td>层状 LiMnO₂</td><td>C2/m，理论上兼具层状容量与锰的低成本</td><td>Mn³⁺ Jahn–Teller 畸变；循环中向尖晶石样结构转变，循环恶化；制备常需离子交换</td></tr>
+<tr><td>尖晶石 LiMn₂O₄</td><td>Fd-3m，Li 占 8a 四面体、Mn 占 16d 八面体、O 占 32e；三维 Li⁺ 通道，理论 148、实用约 120 mA·h/g</td><td>4 V 区较稳定；进入 3 V 区后 Mn³⁺ 增多，立方→四方畸变，颗粒破裂</td></tr>
+</table>
+
+<h2>尖晶石的两个电压平台</h2>
+<ul>
+<li><b>4 V 平台</b>：对应四面体 8a 位锂的脱出，保持立方对称，是主要可用区间。</li>
+<li><b>3 V 平台</b>：锂进一步进入空八面体位，Mn 平均价态下降，Jahn–Teller 效应增强。</li>
+</ul>
+<p>教材给出严重畸变时 c/a 变化可达约 16%、晶胞体积增加约 6.5%，足以导致颗粒破裂与颗粒间接触松弛。</p>
+
+<h2>高温储存为什么也坏</h2>
+<p>高电位下电解液氧化生成酸性产物，残余水又促使 LiPF₆ 分解生成 HF；酸/HF 攻击尖晶石表面并引起 Mn 溶解。改进手段包括 Li 过量、Mg/Al/Cr/Ni/Co 等掺杂，以及 Al₂O₃ 等表面包覆。</p>
+
+<div class="note">同样是“结构相变”，LiCoO₂ 主要怕高电位深度脱锂，LiMn₂O₄ 还特别怕低电压 3 V 区。答题时不要把它们混成一句“循环不稳定”。</div>
+</article>
+
+<article id="pos-lfp" data-num="2.2.4" data-path="功能位拆解/正极" data-title="LiFePO₄ 与橄榄石">
+<h1><span class="num">2.2.4</span>LiFePO₄ 与橄榄石</h1>
+<p class="lead">用稳定的 PO₄ 骨架换安全与寿命，再回头补导电和传输。<span class="pg">pp.70–72</span></p>
+
+<h2>优缺点</h2>
+<table>
+<tr><th>优点</th><th>缺点</th></tr>
+<tr><td>橄榄石 Pmnb 结构稳定，FePO₄/LiFePO₄ 两相反应可逆性好；热稳定性高；Fe、P 资源丰富、成本低；教材表 3-5 给出理论 170、实际约 150 mA·h/g</td><td>本征电子电导率低；Li⁺ 主要沿一维通道迁移，易被缺陷或掺杂位点阻塞；能量密度受电压与容量限制</td></tr>
+</table>
+
+<h2>三条改进路径</h2>
+<ol>
+<li><b>碳包覆</b>：改善颗粒间电子接触，降低内阻；同时可抑制晶粒长大。</li>
+<li><b>纳米化</b>：缩短 Li⁺ 在一维通道中的扩散距离，提高倍率。</li>
+<li><b>掺杂</b>：调节电子结构与本征电导，但必须同时检查离子通道是否被堵。</li>
+</ol>
+
+<h2>Cr 掺杂反例</h2>
+<div class="warn">教材记载，Li 位掺入约 1% Cr 可让电子电导率提高多个数量级，但倍率性能并未改善。原因是 Cr 阻塞一维 Li⁺ 通道，电子电导提高的同时离子输运变差。<b>总电导或电子电导提高，不等于电池倍率提高。</b></div>
+
+<h2>LiMnPO₄ 与固溶体</h2>
+<p>LiMnPO₄ 的 Mn²⁺/Mn³⁺ 电位较高，可提高电压，但本征活性与传输更差，并伴随 Jahn–Teller 畸变。LiFe₁₋ₓMnₓPO₄ 可综合两者，但 Mn 含量过高时容量迅速下降；教材提到 x 大于约 0.75 后总容量明显降低。</p>
+</article>
+
+<article id="pos-ncm" data-num="2.2.5" data-path="功能位拆解/正极" data-title="三元与镍锰体系">
+<h1><span class="num">2.2.5</span>三元与镍锰体系</h1>
+<p class="lead">不是把三种元素简单混合，而是让不同价态分别承担容量、导电与稳定。<span class="pg">pp.71–72</span></p>
+
+<table>
+<tr><th>材料</th><th>结构 / 分工</th><th>优点</th><th>局限</th></tr>
+<tr><td>LiNi₁/₂Mn₁/₂O₂</td><td>层状六方结构；Ni/Mn 有序或局域分布影响 Li⁺ 迁移</td><td>2.75–4.3 V 下可逆容量约 150 mA·h/g</td><td>合成条件与局域混排影响性能</td></tr>
+<tr><td>LiNiₓCoᵧMn<sub>z</sub>O₂（NCM）</td><td>Ni 在充放电中约 +2 ↔ +4，承担主要容量；Co³⁺ 有利于电子电导；Mn⁴⁺ 稳定结构</td><td>可逆容量约 150–190 mA·h/g，循环性与安全性较好</td><td>高容量、高电压下仍需处理热稳定与界面反应</td></tr>
+<tr><td>NCA</td><td>高镍 + Co + 少量 Al</td><td>容量高，Al 稳定骨架</td><td>阻抗增长与相分离风险，见 <a class="wl" href="#pos-lno">2.2.2</a></td></tr>
+</table>
+
+<div class="note"><b>构效逻辑</b>：层状体系的多元素设计，是把单一 LiCoO₂ 或 LiNiO₂ 的“容量—成本—稳定”压力分摊给不同离子；但元素越多，计量、混排和工艺一致性也越难控制。</div>
+</article>
+
+<article id="pos-other" data-num="2.2.6" data-path="功能位拆解/正极" data-title="V₂O₅、高电压与石墨烯复合">
+<h1><span class="num">2.2.6</span>V₂O₅、高电压与石墨烯复合</h1>
+<p class="lead">容量或电压看起来更高的路线，往往先把不可逆相变和电解质稳定问题暴露出来。<span class="pg">pp.69–74</span></p>
+
+<table>
+<tr><th>路线</th><th>潜力</th><th>卡点</th></tr>
+<tr><td>α-V₂O₅</td><td>层状结构，理论容量约 442 mA·h/g，最多可嵌约 3 mol Li</td><td>嵌锂过程中经历多个相与层结构褶皱；深嵌锂后难以恢复初始结构，部分区域不可逆</td></tr>
+<tr><td>高电压尖晶石 / 聚阴离子</td><td>LiCrMnO₄、LiCoPO₄、LiNiVO₄ 等尝试把电压推到 4.5 V 以上</td><td>现有非水电解质窗口不足；电极表面副反应、晶格氧析出、容量与效率偏低</td></tr>
+<tr><td>NASICON 类</td><td>三维骨架与多电子反应提供探索空间</td><td>实用容量、循环与效率仍需提升</td></tr>
+<tr><td>石墨烯—LiMPO₄</td><td>改善颗粒与集流体接触、降低内阻；提高结构稳定性；负载可控制晶粒纳米化</td><td>复合结构、分散与工艺一致性决定实际收益</td></tr>
+</table>
+
+<div class="note">高电压不是只换一种正极：正极电位越过电解质稳定窗口后，<b>电解质会成为短板</b>。这也是为什么高电压材料必须和耐氧化电解质、界面膜一起开发。</div>
+</article>
+
+<article id="ely" data-num="2.3" data-path="功能位拆解/电解质" data-title="总览与选用指标">
+<h1><span class="num">2.3</span>电解质：总览与选用指标</h1>
+<p class="lead">不是“能导 Li⁺ 就行”，而是要在两个极端电位之间长期不坏事。<span class="pg">p.75</span></p>
+
+<h2>教材要求</h2>
+<ul>
+<li><b>离子电导率高</b>，教材给出约 10⁻³–10⁻² S/cm 的期望范围；电子电导必须尽量低。</li>
+<li><b>电化学窗口宽</b>：低电位负极侧可形成稳定 SEI，高电位正极侧不持续氧化。</li>
+<li><b>浸润性好</b>：充分润湿电极与隔膜，避免局部干区。</li>
+<li><b>低温性能好</b>：低温保持较高电导率与较低黏度。</li>
+<li><b>热稳定、低蒸气压</b>：使用温度内不分解、不明显挥发。</li>
+<li><b>长期化学稳定</b>：不与电极、隔膜、壳体持续反应。</li>
+<li><b>安全、低毒、低成本、易制备</b>。</li>
+</ul>
+
+<h2>体系定位</h2>
+<table>
+<tr><th>体系</th><th>优点</th><th>缺点</th><th>定位</th></tr>
+<tr><td>非水有机液体</td><td>电导率高、浸润好、工艺成熟</td><td>易燃、挥发、漏液；界面副反应</td><td><span class="tag k">主流</span></td></tr>
+<tr><td>凝胶聚合物</td><td>保留液态传输，又便于软包和形状设计</td><td>机械强度、漏液与界面一致性需平衡</td><td>已应用</td></tr>
+<tr><td>全固态聚合物</td><td>不挥发、理论上更安全、形状自由</td><td>室温电导低，难完全浸润多孔电极</td><td>研究/特殊场景</td></tr>
+<tr><td>离子液体</td><td>低挥发、较宽稳定窗口、性质可调</td><td>黏度、成本、电极兼容与 SEI 仍需优化</td><td>研究</td></tr>
+</table>
+</article>
+
+<article id="ely-salt" data-num="2.3.1" data-path="功能位拆解/电解质" data-title="锂盐">
+<h1><span class="num">2.3.1</span>锂盐</h1>
+<p class="lead">锂盐同时决定解离、电导、耐水与界面化学。<span class="pg">pp.75–76</span></p>
+
+<table>
+<tr><th>锂盐</th><th>优点</th><th>缺点 / 风险</th></tr>
+<tr><td>LiPF₆ <span class="tag k">主流</span></td><td>在混合碳酸酯中电导率、电化学稳定与电极兼容的综合平衡最好</td><td>制备复杂；热稳定性有限；遇水分解并可能生成 HF，进一步破坏 SEI 和正极</td></tr>
+<tr><td>LiClO₄</td><td>氧化性强、研究中使用较多</td><td>强氧化剂，安全与加工风险限制商用</td></tr>
+<tr><td>LiAsF₆</td><td>电导与电化学性能可研究</td><td>含砷毒性，不适合一般商用</td></tr>
+<tr><td>LiBF₄</td><td>热稳定与部分界面性能有特色</td><td>单独使用时溶解、电导或成膜综合性能不及 LiPF₆</td></tr>
+<tr><td>LiTFSI</td><td>热稳定、溶解与电导性能较好</td><td>高电位下对铝集流体腐蚀等问题需处理</td></tr>
+<tr><td>LiBOB 等</td><td>可参与形成特定 SEI，改善界面膜</td><td>溶解度、黏度或耐压等需按体系评估</td></tr>
+</table>
+
+<div class="note">选择锂盐不能只看溶液电导率。LiPF₆ 的地位来自综合折中；它的水/HF 问题又直接引出“控制水分”和“除酸添加剂”两个下游设计。</div>
+</article>
+
+<article id="ely-solvent" data-num="2.3.2" data-path="功能位拆解/电解质" data-title="有机溶剂">
+<h1><span class="num">2.3.2</span>有机溶剂</h1>
+<p class="lead">高介电、高沸点的环状溶剂负责溶解与成膜，低黏度链状溶剂负责浸润与低温。<span class="pg">pp.76–78</span></p>
+
+<table>
+<tr><th>溶剂</th><th>优点</th><th>缺点</th><th>用法</th></tr>
+<tr><td>EC</td><td>介电常数高，能在石墨表面形成较稳定 SEI</td><td>熔点约 36 ℃，单独使用低温差</td><td>作为成膜与高介电组分，与链状酯混用</td></tr>
+<tr><td>PC</td><td>介电常数高、液程宽</td><td>与溶剂化 Li⁺ 共嵌入石墨，导致石墨层剥离</td><td>石墨体系通常不单独使用</td></tr>
+<tr><td>DMC / DEC</td><td>黏度低、改善浸润和电导</td><td>低沸点/低闪点组分过多会降低安全性</td><td>与 EC 混合，调整比例</td></tr>
+<tr><td>EMC</td><td>熔点约 −55 ℃，改善低温性能</td><td>同样需要在低温与安全之间折中</td><td>三元混合溶剂常见组分</td></tr>
+<tr><td>THF / DOL / DME 等醚</td><td>黏度低、可抑制某些锂枝晶、对特定体系有用</td><td>耐氧化性、挥发性和石墨兼容性限制应用</td><td>研究或特定锂金属体系</td></tr>
+</table>
+
+<h2>为什么不用单一溶剂</h2>
+<p>没有任何一种溶剂同时兼具高介电、低黏度、低熔点、高沸点、高闪点、良好成膜和低成本。EC/EMC/DMC 等混合配方的本质，是把不同物性分摊给不同组分。</p>
+
+<div class="note">教材举例：1 mol/L LiPF₆ 的 EMC–DMC–EC（1:1:1）体系可在约 −40 ℃ 工作；但增加低黏度、低熔点组分通常会降低闪点，因此低温改善并非免费。</div>
+</article>
+
+<article id="ely-add" data-num="2.3.3" data-path="功能位拆解/电解质" data-title="功能添加剂">
+<h1><span class="num">2.3.3</span>功能添加剂</h1>
+<p class="lead">用量少，但直接改变 SEI、过充行为、阻燃和水分酸度。<span class="pg">pp.79–80</span></p>
+
+<table>
+<tr><th>目标</th><th>作用机制</th><th>教材例子 / 注意点</th></tr>
+<tr><td>改善 SEI</td><td>优先在负极还原成膜，生成稳定、导 Li⁺ 而绝缘电子的膜</td><td>某些小分子与不饱和碳酸酯可促进稳定膜形成，减少不可逆容量</td></tr>
+<tr><td>过充保护</td><td>氧化还原穿梭：正极 R → O + ne⁻，产物扩散到负极再还原，循环消耗过充电流</td><td>氧化电位必须高于正常截止电压；早期添加剂电位偏低，甲氧基取代苯类可提高</td></tr>
+<tr><td>阻燃与安全</td><td>提高闪点、降低可燃性，或通过磷系化合物抑制燃烧</td><td>氟代环状碳酸酯、TPP、TBP 等；需兼顾溶解度与电导</td></tr>
+<tr><td>除水除酸</td><td>吸收水或 HF，抑制 LiPF₆ 分解和正极金属溶解</td><td>碳酸盐、Al₂O₃、MgO、BaO 等；碳化二亚胺类可与水作用</td></tr>
+</table>
+
+<div class="warn">添加剂不是“越多越好”：成膜剂过多会增厚界面膜、增大阻抗；阻燃组分可能降低介电常数或锂盐溶解度；过充穿梭剂电位不合适会提前分流正常充电。</div>
+</article>
+
+<article id="ely-polymer" data-num="2.3.4" data-path="功能位拆解/电解质" data-title="聚合物与离子液体">
+<h1><span class="num">2.3.4</span>聚合物与离子液体</h1>
+<p class="lead">固态化降低漏液与挥发，却把问题转成室温电导和界面浸润。<span class="pg">pp.80–82</span></p>
+
+<h2>全固态聚合物</h2>
+<ul>
+<li>PEO 能溶解碱金属盐，离子传输主要发生在<b>无定形相</b>；结晶相贡献小，所以纯 PEO 室温电导率低，升温后明显改善。</li>
+<li>改性目标是降低玻璃化转变温度、抑制结晶：共聚、交联、共混、增塑。</li>
+<li>纳米 TiO₂、Al₂O₃ 等陶瓷颗粒不仅抑制结晶，还能形成界面快速传输通道，并可能促进锂盐解离、提高 Li⁺ 迁移数。</li>
+</ul>
+
+<h2>凝胶聚合物</h2>
+<p>在聚合物网络中加入有机溶剂增塑，离子主要在液相中迁移，聚合物负责力学支撑。教材列举 PVDF-HFP 的 Bellcore/Telecordia 路线及 SONY 凝胶技术。它结合液体电导和固体可封装性，适合软包。</p>
+
+<h2>离子液体</h2>
+<p>完全由离子组成的低温熔盐，低挥发、稳定窗口较宽。阳离子常见铵盐、咪唑类、吡啶类，阴离子包括 BF₄⁻、CF₃SO₃⁻、TFSI⁻ 等。更换离子或有机基团会显著改变熔点、黏度、电位极限与电极兼容性。</p>
+
+<div class="note">全固态聚合物的两个教材级难题：<b>难以完全浸润多孔粉末电极</b>，以及<b>低于室温时电导率急剧下降</b>。这解释了“室温测得高电导”仍不等于能做成好用的全固态电芯。</div>
+</article>
+
+<article id="sep" data-num="2.4" data-path="功能位拆解" data-title="隔膜">
+<h1><span class="num">2.4</span>隔膜</h1>
+<p class="lead">聚烯烃微孔膜成熟便宜，动力与储能场景把耐热和吸液问题放大。<span class="pg">pp.82–83</span></p>
+
+<table>
+<tr><th>材料 / 路线</th><th>优点</th><th>缺点 / 瓶颈</th><th>定位</th></tr>
+<tr><td>PE 微孔膜</td><td>化学稳定、成本低、可形成均匀微孔</td><td>耐热与高温尺寸稳定有限</td><td><span class="tag k">主流</span></td></tr>
+<tr><td>PP 微孔膜</td><td>强度与耐热较好、价格适中</td><td>润湿性、孔结构与加工窗口需优化</td><td><span class="tag k">主流</span></td></tr>
+<tr><td>PP/PE 复合与改性膜</td><td>可结合强度、关断与润湿性能</td><td>工艺一致性和成本增加</td><td>发展方向</td></tr>
+<tr><td>耐热/新型隔膜</td><td>面向动力电池的高温和安全要求</td><td>本章未展开具体材料与工艺参数</td><td><span class="tag d">待核实</span></td></tr>
+</table>
+
+<h2>选用指标</h2>
+<ul>
+<li>电子绝缘、Li⁺ 可通过，孔隙率与孔径分布适当。</li>
+<li>厚度均匀、机械强度足够，避免穿刺与局部短路。</li>
+<li>对电解液润湿、保液，降低内阻。</li>
+<li>耐热与尺寸稳定，热失控前不大幅收缩。</li>
+<li>长期耐电解液与电极化学环境。</li>
+</ul>
+
+<div class="note">与 Ni/MH 隔膜相比，锂电隔膜不面对“氧复合必须透气”这一条，但更强调非水体系润湿、微孔一致性与热关闭/耐热。不要把两种隔膜的要求混写。</div>
+</article>
+
+<article id="s-neg" data-num="3.1" data-path="构效关系" data-title="负极：三种储锂机制">
+<h1><span class="num">3.1</span>负极：三种储锂机制</h1>
+<p class="lead">材料容量为什么差十倍，先看锂到底是“进空位”“成合金”还是“换掉整个化合物”。</p>
+
+<table>
+<tr><th>机制</th><th>结构变化</th><th>优点</th><th>缺点</th><th>代表</th></tr>
+<tr><td>嵌入 / 脱嵌</td><td>主体骨架基本保留，Li⁺ 占空位</td><td>可逆性好、寿命长、电压平台稳定</td><td>空位有限，容量封顶</td><td>石墨 372；Li₄Ti₅O₁₂ 约 140–167</td></tr>
+<tr><td>合金化</td><td>形成 LiₓM，新合金相大量生成</td><td>单位质量可容纳更多 Li，容量极高</td><td>体积膨胀巨大，粉化与 SEI 重建</td><td>Si、Sn、Sb</td></tr>
+<tr><td>转换反应</td><td>原化合物分解为 M + Li₂O 等纳米复合物</td><td>可转移多电子，容量高</td><td>首圈不可逆、极化与电压滞后大</td><td>Co₃O₄、NiO、FeO、CuO 等</td></tr>
+</table>
+
+<div class="note"><b>构效逻辑</b>：对原骨架保留得越多，循环越容易；对原骨架改动越大，理论上可储存的锂越多，但体积、相变和界面代价也越大。石墨与 Si 的容量差，不只是“一个能装少、一个能装多”，而是反应机制不同。</div>
+</article>
+
+<article id="s-pos" data-num="3.2" data-path="构效关系" data-title="正极：骨架决定上限">
+<h1><span class="num">3.2</span>正极：骨架决定上限</h1>
+<p class="lead">层状、尖晶石、橄榄石的差别，最终落到 Li⁺ 通道和高电位稳定性。</p>
+
+<table>
+<tr><th>结构</th><th>关键结构特征</th><th>带来的优势</th><th>带来的问题</th></tr>
+<tr><td>层状</td><td>Li 层与过渡金属层交替，二维层间通道</td><td>容量与电压较高，适合高能量</td><td>深度脱锂后层结构、表面氧与热稳定变差</td></tr>
+<tr><td>尖晶石</td><td>8a 四面体与 16d 八面体构成三维通道</td><td>离子扩散路径多，功率与成本较好</td><td>Mn³⁺ 畸变和酸/HF 引起的 Mn 溶出</td></tr>
+<tr><td>橄榄石</td><td>PO₄ 强共价骨架，Li⁺ 一维通道</td><td>热稳定、循环稳定、成本低</td><td>电子电导低，一维通道易被阻塞</td></tr>
+</table>
+
+<div class="note"><b>构效逻辑</b>：骨架越开放，Li⁺ 越容易移动，但高电位下也越容易变形或反应；骨架越强、越稳定，往往电子与离子传输越困难。改性的目标不是改变这条规律，而是在局部补偿它的短板。</div>
+</article>
+
+<article id="s-ely" data-num="3.3" data-path="构效关系" data-title="电解质：溶剂化与界面膜">
+<h1><span class="num">3.3</span>电解质：溶剂化与界面膜</h1>
+<p class="lead">同一个 Li⁺，被不同溶剂包围，进入石墨时的结果完全不同。</p>
+
+<table>
+<tr><th>结构因素</th><th>影响的性能</th><th>教材例子</th></tr>
+<tr><td>介电常数与锂盐解离</td><td>自由离子浓度、电导率</td><td>EC/PC 高介电，但 PC 不能直接用于石墨</td></tr>
+<tr><td>溶剂化壳层与还原稳定性</td><td>是否共嵌入、SEI 成分与稳定性</td><td>PC 共嵌入破坏石墨；EC 优先成膜保护</td></tr>
+<tr><td>熔点、黏度、闪点</td><td>低温电导、浸润与安全</td><td>EMC 改善低温，低闪点组分增加安全风险</td></tr>
+<tr><td>聚合物结晶度</td><td>无定形相比例与室温离子传输</td><td>纳米陶瓷抑制 PEO 结晶并增加界面通道</td></tr>
+</table>
+
+<div class="note"><b>构效逻辑</b>：体相性质（电导、液程）和界面性质（SEI、耐氧化）由同一套分子结构共同决定，无法独立调到最优。电解液配方因此是系统优化，不是单参数排名。</div>
+</article>
+
+<article id="c4" data-num="4" data-path="核心矛盾" data-title="核心矛盾与优化">
+<h1><span class="num">4</span>核心矛盾与优化</h1>
+<p class="lead">这一章的材料演进，主要围绕五组矛盾展开。</p>
+
+<h2>1. 能量密度 ↔ 安全性</h2>
+<p>更高电压、更深脱锂和更高镍含量提高能量，却加剧电解液氧化、晶格氧释放与热不稳定。</p>
+<p><b>手段</b>：正极包覆与掺杂、耐高电压电解质、阻燃添加剂、限制可用容量窗口。</p>
+
+<h2>2. 负极容量 ↔ 循环寿命</h2>
+<p>石墨容量低但骨架稳定；Si、Sn 等容量高却伴随巨大膨胀与 SEI 重建。</p>
+<p><b>手段</b>：纳米化、碳复合/核壳、预留孔隙、成膜添加剂；代价是首效、压实密度或成本。</p>
+
+<h2>3. 电子电导 ↔ 离子输运</h2>
+<p>提高电子电导的掺杂可能占据或阻塞 Li⁺ 通道。</p>
+<p><b>手段</b>：碳包覆与导电网络优先解决颗粒间接触；掺杂必须同时验证离子迁移。</p>
+
+<h2>4. 低温性能 ↔ 热安全</h2>
+<p>低熔点、低黏度溶剂改善低温，却往往降低闪点与热稳定性。</p>
+<p><b>手段</b>：混合溶剂、阻燃/氟代组分、控制盐浓度与添加剂比例。</p>
+
+<h2>5. 高性能 ↔ 成本与工艺一致性</h2>
+<p>多元正极、纳米复合、包覆与凝胶电解质提升性能，同时增加计量、分散、涂布与质量控制难度。</p>
+<p><b>手段</b>：简化组分、固相法等成熟制备、提高批次一致性。</p>
+
+<div class="note"><b>演进主线</b>：先用稳定嵌入体系建立可充电锂电，再通过高镍/三元、Si 基、固态电解质追逐更高能量或安全；每一步都要付出界面、寿命或制造成本。</div>
+</article>
+
+<article id="m1" data-num="5.1" data-path="制造与回收" data-title="本章涉及的材料制备">
+<h1><span class="num">5.1</span>本章涉及的材料制备</h1>
+<p class="lead">本章讲“怎么合成和改性材料”，不是“怎么量产电芯”。</p>
+
+<table>
+<tr><th>材料</th><th>教材提到的方法</th><th>工艺影响什么</th></tr>
+<tr><td>LiCoO₂</td><td>固相反应法；掺杂与表面包覆</td><td>相纯度、晶粒、包覆均匀性，决定实际容量与循环</td></tr>
+<tr><td>层状 LiMnO₂</td><td>由 NaMnO₂ 经离子交换制备</td><td>交换程度与层结构保持，影响向尖晶石转变</td></tr>
+<tr><td>LiFePO₄</td><td>碳热还原、掺杂、碳包覆、纳米化、石墨烯复合</td><td>电子接触、一维离子通道、颗粒尺寸与倍率</td></tr>
+<tr><td>石墨 / MCMB</td><td>中间相沥青成球与热处理</td><td>石墨化程度、织构、孔隙、堆积密度与首效</td></tr>
+<tr><td>Si / 合金复合</td><td>纳米化、碳包覆、核壳、与石墨复合</td><td>膨胀缓冲、团聚、SEI 稳定与压实密度</td></tr>
+<tr><td>液体电解质</td><td>锂盐、混合溶剂与功能添加剂配制</td><td>水分/HF、解离、电导、SEI 与安全</td></tr>
+<tr><td>聚合物电解质</td><td>共聚、交联、共混、增塑、纳米陶瓷复合</td><td>结晶度、玻璃化转变、室温电导与浸润</td></tr>
+<tr><td>隔膜</td><td>聚烯烃基体制备、造孔与改性</td><td>孔隙率、厚度均匀性、强度与耐热</td></tr>
+</table>
+
+<div class="note">本章没有给出统一的工艺参数窗口。具体温度、时间、配比只在个别研究实例中出现，不应从 OCR 片段拼接成通用配方。</div>
+</article>
+
+<article id="m2" data-num="5.2" data-path="制造与回收" data-title="电芯制造与回收：本章未涉及">
+<h1><span class="num">5.2</span>电芯制造与回收：本章未涉及</h1>
+<p class="lead">按方法论要求，书上没有的内容明确标注，不用产业常识代写。</p>
+
+<p>本 PDF 覆盖 3.2–3.7，正文至隔膜与应用趋势结束。没有独立介绍匀浆、涂布、卷绕/叠片、注液、封装、化成分容，也没有锂电池拆解、湿法或火法回收流程。</p>
+
+<table>
+<tr><th>主题</th><th>本章状态</th></tr>
+<tr><td>电极材料合成与改性</td><td>有，见 <a class="wl" href="#m1">5.1</a></td></tr>
+<tr><td>圆柱、方形、扣式、软包结构</td><td>有结构示意，见 <a class="wl" href="#p3">1.2</a></td></tr>
+<tr><td>电芯装配工艺与参数</td><td><b>本章未涉及</b></td></tr>
+<tr><td>化成、分容与质量控制</td><td><b>本章未涉及</b></td></tr>
+<tr><td>废旧锂电池回收路线</td><td><b>本章未涉及</b></td></tr>
+</table>
+
+<div class="warn">“不含 Cd、Pb 等有毒重金属”不等于“无需回收”。若需要回收工艺，应另找电池回收或资源循环章节，不从本页外推。</div>
+</article>
+
+<article id="f1" data-num="6.1" data-path="应用前景" data-title="五类应用方向">
+<h1><span class="num">6.1</span>应用方向</h1>
+<p class="lead">不同场景不是共用同一组“最好指标”，而是各有优先级。<span class="pg">pp.83–84</span></p>
+
+<table>
+<tr><th>方向</th><th>首要指标</th><th>教材给出的要求或目标</th><th>材料压力</th></tr>
+<tr><td>高能量密度电源</td><td>能量密度</td><td>当时约 150–200 W·h/kg，期望继续提高；循环约 300–1000 次</td><td>高容量正负极、更高电压与界面稳定</td></tr>
+<tr><td>高功率动力电源</td><td>功率密度</td><td>当时约 800–1500 W/kg，目标 2000–10000 W/kg；高功率下仍保有一定能量</td><td>低内阻、快离子传输、热管理与安全</td></tr>
+<tr><td>长寿命储能</td><td>寿命与自放电</td><td>期望 10–20 年、免维护、性能稳定、价格低</td><td>结构稳定、界面副反应最小化</td></tr>
+<tr><td>微小型电池</td><td>稳定性与微型加工</td><td>面向无线传感器、植入医疗、微型机器人等</td><td>薄膜/微加工、长寿命与封装</td></tr>
+<tr><td>特种与高集成电源</td><td>环境适应与可靠性</td><td>教材提到无人机、数字化装备等场景；该段 OCR 不完整<span class="tag d">待核实</span></td><td>极端温度、安全与定制指标</td></tr>
+</table>
+
+<div class="note">教材明确指出：单一电芯体系无法同时把所有指标做到最高，应针对不同需求选择性能侧重点。这也是应用层与材料层之间的接口。</div>
+</article>
+
+<article id="f2" data-num="6.2" data-path="应用前景" data-title="材料演进与天花板">
+<h1><span class="num">6.2</span>材料演进与天花板</h1>
+<p class="lead">高能量、高功率、长寿命三条路线，对材料提出的不是同一道题。</p>
+
+<ul>
+<li><b>负极</b>：石墨体系稳定但受 372 mA·h/g 限制；Si 基向上突破容量，需要同时保住首效、循环与压实密度；LTO 则主动牺牲能量换功率与寿命。</li>
+<li><b>正极</b>：LiCoO₂ 成熟但容量窗口受限；高镍/三元提高能量却增加热与界面压力；LiFePO₄ 以稳定骨架服务动力与储能。</li>
+<li><b>电解质</b>：液体仍擅长电导与浸润；凝胶提升封装自由度；全固态聚合物与离子液体追求安全，但室温传输和界面接触是门槛。</li>
+<li><b>隔膜</b>：3C 用聚烯烃已成熟，动力和储能更关注耐热、吸液与一致性。</li>
+</ul>
+
+<div class="warn">本节只归纳教材的技术方向，不给出当前市场份额或量产预测。教材中的“未来目标”是写作时的目标，不等于今天已实现。</div>
+</article>
+
+<article id="g1" data-num="7.1" data-path="未涵盖" data-title="基本概念、表征与测试">
+<h1><span class="num">7.1</span>基本概念、表征与测试</h1>
+<p class="lead">这些内容书上有，但不属于材料选型表；答题与读文献时会用到。<span class="pg">p.58</span></p>
+
+<h2>电池基本概念</h2>
+<table>
+<tr><th>概念</th><th>教材含义</th></tr>
+<tr><td>一次 / 二次电池</td><td>一次电池只能放电；二次电池可充电循环</td></tr>
+<tr><td>标称电压</td><td>0.2 C 放电全过程的平均电压</td></tr>
+<tr><td>标称容量</td><td>0.2 C 放电时的放电容量，常用 A·h 或 mA·h</td></tr>
+<tr><td>倍率 C</td><td>以标称容量在 1 h 放完所需电流为 1 C</td></tr>
+<tr><td>放电深度 DOD</td><td>已放出容量占额定容量的百分比</td></tr>
+<tr><td>残留容量</td><td>电池仍可继续释放的容量</td></tr>
+<tr><td>比容量 / 比能量</td><td>按质量或体积归一化的电量或能量</td></tr>
+</table>
+
+<h2>本章出现的表征线索</h2>
+<table>
+<tr><th>方法</th><th>用来回答什么</th></tr>
+<tr><td>XRD / 同步辐射 XRD</td><td>晶体结构、充放电相变、包覆对相变的抑制</td></tr>
+<tr><td>TEM / SAED</td><td>转换反应后的纳米复合结构</td></tr>
+<tr><td>XANES</td><td>过渡金属价态与局部配位</td></tr>
+<tr><td>DSC</td><td>充电态材料热稳定与热反应</td></tr>
+<tr><td>NMR</td><td>Li 局域环境、迁移与纳米添加对聚合物电解质的影响</td></tr>
+<tr><td>FTIR</td><td>锂盐解离与聚合物/离子相互作用</td></tr>
+<tr><td>充放电曲线与倍率测试</td><td>实际容量、平台、首效、极化与循环</td></tr>
+</table>
+
+<div class="note">审计建议：如果这份 wiki 要服务实验题，应把“表征方法”升级为固定层；只服务材料简答题时，保留在本层即可。</div>
+</article>
+
+<article id="g2" data-num="7.2" data-path="未涵盖" data-title="课后习题与参考文献">
+<h1><span class="num">7.2</span>课后习题与参考文献</h1>
+<p class="lead">原章末附 5 道复习题，可直接用来闭卷自测。<span class="pg">p.84</span></p>
+
+<ol>
+<li>说明锂离子电池的工作原理及其充放电过程中的电极反应。</li>
+<li>说明锂离子负极材料的要求及其结构特点。</li>
+<li>说明锂离子正极材料的要求及其结构特点。</li>
+<li>说明锂离子电池电解质的技术要求。</li>
+<li>说明锂离子电池未来的发展趋势。</li>
+</ol>
+
+<h2>答题入口</h2>
+<p>第 1 题看 <a class="wl" href="#p1">1</a> 与 <a class="wl" href="#p2">1.1</a>；第 2 题看 <a class="wl" href="#neg">2.1</a> 与 <a class="wl" href="#s-neg">3.1</a>；第 3 题看 <a class="wl" href="#pos">2.2</a> 与 <a class="wl" href="#s-pos">3.2</a>；第 4 题看 <a class="wl" href="#ely">2.3</a>；第 5 题看 <a class="wl" href="#f1">6.1</a> 与 <a class="wl" href="#f2">6.2</a>。</p>
+
+<h2>参考文献范围</h2>
+<p>原章末列 8 条参考文献，包括《中国材料工程大典·信息功能材料（下）》、多本《新能源材料》教材、《锂离子电池——应用与实践》，以及硅基负极、石墨烯—LiMPO₄ 复合正极、锂电隔膜技术等专题论文。个别作者名受 OCR 影响未可靠辨认，本页不转写，避免误引。</p>
+</article>
+
+<!--A-->
+    </div>
+  </div>
+</main>
+</div>
+<div class="toolbar">
+  <button id="btnAll">展开全部</button>
+  <button onclick="window.print()">打印</button>
+</div>
+<script>
+(function(){
+  var doc = document.getElementById('doc');
+  var arts = Array.prototype.slice.call(doc.querySelectorAll('article'));
+  var rootUl = document.querySelector('#tree > ul');
+  var crumb = document.getElementById('crumb');
+  var q = document.getElementById('q');
+  var hits = document.getElementById('hits');
+  var btnAll = document.getElementById('btnAll');
+  var allMode = false;
+
+  function ensureGroup(parentUl, name){
+    var lis = parentUl.children;
+    for (var i=0;i<lis.length;i++){
+      if (lis[i].dataset.group === name) return lis[i].querySelector('ul');
+    }
+    var li = document.createElement('li');
+    li.dataset.group = name;
+    var g = document.createElement('span');
+    g.className = 'g';
+    g.textContent = name;
+    var ul = document.createElement('ul');
+    li.appendChild(g); li.appendChild(ul);
+    parentUl.appendChild(li);
+    return ul;
+  }
+
+  arts.forEach(function(a){
+    var segs = a.dataset.path.split('/');
+    var ul = rootUl;
+    segs.forEach(function(s){ ul = ensureGroup(ul, s); });
+    var li = document.createElement('li');
+    var link = document.createElement('a');
+    link.href = '#' + a.id;
+    link.dataset.s = (a.dataset.num + ' ' + a.dataset.title + ' ' + a.dataset.path).toLowerCase();
+    if (a.dataset.num){
+      var n = document.createElement('span');
+      n.className = 'n'; n.textContent = a.dataset.num;
+      link.appendChild(n);
+    }
+    link.appendChild(document.createTextNode(a.dataset.title));
+    li.appendChild(link);
+    ul.appendChild(li);
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tree a'));
+
+  function show(id){
+    var target = document.getElementById(id);
+    if (!target) target = arts[0];
+    if (q.value){
+      q.value = '';
+      hits.textContent = '';
+      links.forEach(function(l){ l.parentElement.style.display = ''; });
+      Array.prototype.forEach.call(document.querySelectorAll('#tree li[data-group]'), function(li){ li.style.display = ''; });
+    }
+    allMode = false;
+    doc.classList.remove('all');
+    btnAll.textContent = '展开全部';
+    arts.forEach(function(a){ a.classList.toggle('on', a === target); });
+    links.forEach(function(l){
+      l.classList.toggle('on', l.getAttribute('href') === '#' + target.id);
+    });
+    var segs = target.dataset.path.split('/');
+    crumb.innerHTML = '';
+    segs.forEach(function(s){
+      var b = document.createElement('span'); b.textContent = s; crumb.appendChild(b);
+      var sep = document.createElement('span'); sep.textContent = '›'; crumb.appendChild(sep);
+    });
+    var cur = document.createElement('b'); cur.textContent = target.dataset.title;
+    crumb.appendChild(cur);
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', function(){
+    show(decodeURIComponent(location.hash.slice(1)));
+  });
+
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase();
+    var count = 0;
+    links.forEach(function(l){
+      var hit = !v || l.dataset.s.indexOf(v) > -1;
+      l.parentElement.style.display = hit ? '' : 'none';
+      if (hit) count++;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#tree li[data-group]'), function(li){
+      var visible = Array.prototype.filter.call(li.querySelectorAll('a'), function(x){
+        return x.parentElement.style.display !== 'none';
+      });
+      li.style.display = (visible.length || !v) ? '' : 'none';
+    });
+    hits.textContent = v ? count + ' 条匹配' : '';
+  });
+
+  q.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){
+      var first = links.filter(function(l){ return l.parentElement.style.display !== 'none'; })[0];
+      if (first) location.hash = first.getAttribute('href').slice(1);
+    }
+  });
+
+  btnAll.addEventListener('click', function(){
+    allMode = !allMode;
+    doc.classList.toggle('all', allMode);
+    btnAll.textContent = allMode ? '收起' : '展开全部';
+    if (!allMode) show(location.hash.slice(1) || arts[0].id);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+  });
+
+  show(decodeURIComponent(location.hash.slice(1)) || arts[0].id);
+})();
+</script>
+</body>
+</html>
