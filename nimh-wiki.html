@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ni/MH 电池材料 · 知识树</title>
+<style>
+:root{
+  --bg:#ffffff;--panel:#fafafb;--line:#e5e5e9;--ink:#17171a;--mut:#6a6a73;
+  --brand:#4b3fe3;--soft:#f3f3ff;--warn-bg:#fdf8ee;--warn:#c98a1e;
+  --ok:#0f766e;--ok-line:#27d2bf;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141416;--panel:#1b1b1e;--line:#2c2c31;--ink:#e8e8ea;--mut:#9a9aa3;
+  --soft:#20203a;--warn-bg:#2a2318;--warn:#e0a33e;--ok:#6ee7d7;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--panel);padding:22px 14px 40px}
+.brand{font-weight:600;font-size:14px;letter-spacing:.02em;padding:0 8px}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:11.5px;margin-top:2px;letter-spacing:0}
+#q{width:100%;margin:14px 0 6px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:13px var(--sans);outline:none}
+#q:focus{border-color:var(--brand)}
+#hits{font-size:11.5px;color:var(--mut);padding:0 8px 6px;min-height:16px}
+.tree{font-size:13.5px}
+.tree ul{list-style:none;margin:0;padding-left:11px}
+.tree>ul{padding-left:0}
+.tree .g{display:block;padding:8px 8px 3px;font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.tree a{display:block;padding:4px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.5}
+.tree a:hover{background:var(--line)}
+.tree a.on{background:var(--soft);color:var(--brand);font-weight:600}
+.tree a .n{color:var(--mut);font-size:11px;font-family:var(--mono);margin-right:5px}
+.tree a.on .n{color:var(--brand)}
+main{padding:30px 44px 100px;min-width:0}
+.wrap{max-width:830px;margin:0 auto}
+.crumb{font-size:12.5px;color:var(--mut);margin-bottom:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumb b{color:var(--ink);font-weight:500}
+article{display:none}
+article.on{display:block}
+h1{font-size:25px;line-height:1.35;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+h1 .num{color:var(--mut);font-weight:400;font-size:16px;font-family:var(--mono);margin-right:9px}
+.lead{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+h2{font-size:16px;margin:30px 0 8px;font-weight:600}
+h3{font-size:14px;margin:20px 0 4px;font-weight:600;color:var(--mut)}
+p{margin:11px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--panel);font-weight:600;white-space:nowrap}
+.note{border-left:3px solid var(--brand);background:var(--soft);padding:10px 14px;margin:16px 0;font-size:13.5px;border-radius:0 6px 6px 0}
+.warn{border-left:3px solid var(--warn);background:var(--warn-bg);padding:10px 14px;margin:16px 0;font-size:13.5px;border-radius:0 6px 6px 0}
+.pg{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--mut);white-space:nowrap;vertical-align:1px}
+.wl{color:var(--brand);text-decoration:none;border-bottom:1px dotted var(--brand)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid var(--line);color:var(--mut);margin-right:5px;white-space:nowrap}
+.tag.k{color:var(--ok);border-color:var(--ok-line)}
+.tag.d{color:var(--warn);border-color:var(--warn)}
+.toolbar{position:fixed;right:24px;bottom:24px;display:flex;gap:8px}
+.toolbar button{border:1px solid var(--line);background:var(--bg);color:var(--mut);font:12px var(--sans);padding:7px 12px;border-radius:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.toolbar button:hover{color:var(--brand);border-color:var(--brand)}
+#doc.all article{display:block;padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  main{padding:24px 20px 80px}
+}
+@media print{
+  .side,.toolbar{display:none}
+  .app{display:block}
+  article{display:block!important;page-break-inside:avoid;padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
+  article:first-of-type{border-top:0}
+  .crumb{display:none}
+  main{padding:0}
+  body{font-size:11pt}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">Ni/MH 电池材料<small>《新能源材料》第 2 章 · 知识树</small></div>
+  <input id="q" type="search" placeholder="检索条目…" autocomplete="off">
+  <div id="hits"></div>
+  <nav class="tree" id="tree"><ul></ul></nav>
+</aside>
+<main>
+  <div class="wrap">
+    <div class="crumb" id="crumb"></div>
+    <div id="doc">
+<article id="ov" data-num="" data-path="总览" data-title="阅读说明">
+<h1>Ni/MH 电池材料 · 知识树</h1>
+<p class="lead">《新能源材料》第 2 章：金属氢化物镍电池材料。按七个层级展开，条目可互跳。</p>
+
+<p>这一章讲的是<b>材料为什么这样选</b>，不是电芯怎么设计。全章的主线只有一句：<b>氢在正负极之间来回搬，电解液只当通道</b>。其余所有材料问题——负极为什么用 AB₅ 而不用 Mg、正极为什么死守球形 β-Ni(OH)₂、隔膜为什么要接枝——都是从这句话派生出来的代价计算。</p>
+
+<h2>七层结构</h2>
+<table>
+<tr><th>层</th><th>回答的问题</th><th>本章对应</th></tr>
+<tr><td>1 工作原理</td><td>这个器件靠什么动作工作</td><td>总反应、半反应、OH⁻ 与电子的路径、氧复合</td></tr>
+<tr><td>2 功能位拆解</td><td>每个部件有哪几种材料、各自优劣、选用指标</td><td>负极、正极、电解液、隔膜、壳体，逐一展开</td></tr>
+<tr><td>3 构效关系</td><td>结构差异为什么导致性能差异</td><td>间隙与稳定性、晶型与膨胀、亲水性与自放电</td></tr>
+<tr><td>4 核心矛盾</td><td>材料进步到底在权衡什么</td><td>容量↔稳定性、容量↔成本、堆密度↔活性</td></tr>
+<tr><td>5 制造与回收</td><td>怎么造出来、用完去哪</td><td>凝固组织、表面处理、回收路线</td></tr>
+<tr><td>6 应用前景</td><td>天花板与替代者</td><td>HEV、镍氢的退守与残存阵地</td></tr>
+<tr><td>7 未涵盖</td><td>书上有、但上面六层装不下的</td><td>表征方法、标准、历史沿革</td></tr>
+</table>
+
+<h2>标注约定</h2>
+<p><span class="tag k">教材</span>表示该结论可直接在正文找到对应表述；<span class="tag d">待核实</span>表示由反应式或常识归纳，教材本章无专段，或数值存在印刷疑点。章节号如 <span class="pg">2.1.3</span> 指教材小节，不指页码——本轮整理时原始扫描件已不可访问，页码层面的复核未完成，故一律回退到小节级引用。</p>
+
+<div class="note">写作顺序按“先原理、再部件、再规律、再矛盾、再工程”，如果你只想应付简答，读第 1、2、4 层即可；想答材料评价题，必须读第 3 层。</div>
+
+<p>建议入口：<a class="wl" href="#p1">1 工作原理</a> · <a class="wl" href="#neg">2.1 负极</a> · <a class="wl" href="#pos">2.2 正极</a> · <a class="wl" href="#c4">4 核心矛盾</a> · <a class="wl" href="#g7">7 未涵盖内容</a></p>
+</article>
+
+<article id="p1" data-num="1" data-path="工作原理" data-title="工作原理总览">
+<h1><span class="num">1</span>工作原理</h1>
+<p class="lead">储能型器件：充电把电能存成金属氢化物，放电再放回来。</p>
+
+<h2>器件类型</h2>
+<p><b>储能型（可充放电）</b>，不是转换型。判据很简单：两个电极反应都可逆，总反应式能写成双向箭头，且反应物与产物在封闭体系内循环，不消耗外部燃料。</p>
+
+<h2>总反应式</h2>
+<div class="note" style="font-size:14.5px">Ni(OH)₂ + M &nbsp;⇌&nbsp; NiOOH + MH</div>
+<p>M 代表储氢合金，MH 代表已吸氢的合金。注意式中<b>没有出现水</b>——水在正极生成、在负极消耗，净变化为零，这正是“电解液浓度基本不变”的来源。</p>
+
+<h2>两个半反应</h2>
+<table>
+<tr><th>电极</th><th>充电（右向）</th><th>放电（左向）</th></tr>
+<tr><td>正极</td><td>Ni(OH)₂ + OH⁻ → NiOOH + H₂O + e⁻</td><td>NiOOH + H₂O + e⁻ → Ni(OH)₂ + OH⁻</td></tr>
+<tr><td>负极</td><td>M + H₂O + e⁻ → MH + OH⁻</td><td>MH + OH⁻ → M + H₂O + e⁻</td></tr>
+</table>
+<p>两条式子相加，H₂O、OH⁻、e⁻ 全部消掉，回到总反应。这个自洽性可以作为检查记忆的快捷方式：<b>写错任何一边，加和都不会归零</b>。</p>
+
+<h2>关键区分点</h2>
+<p><b>搬运工是氢，不是锂离子；电解液是 KOH 水溶液，不是有机溶剂。</b><span class="tag d">待核实</span></p>
+<p>与锂离子电池最容易混：锂离子电池里 Li⁺ 在正负极之间来回嵌入脱出，电解液不参与成流；镍氢电池里水参与电极反应，OH⁻ 承担离子导电，氢以原子形态进出合金晶格。与铅酸的区别更细：铅酸放电时硫酸被消耗、浓度明显下降，而镍氢的 KOH 浓度几乎不变。</p>
+
+<p>继续：<a class="wl" href="#p2">电荷怎么走</a> · <a class="wl" href="#p3">氧复合与内压</a></p>
+</article>
+
+<article id="p2" data-num="1.1" data-path="工作原理" data-title="OH⁻ 与电子的路径">
+<h1><span class="num">1.1</span>OH⁻ 与电子的路径</h1>
+<p class="lead">记住两条方向，其余都能推。</p>
+
+<h2>放电时</h2>
+<ul>
+<li><b>电子</b>：负极（MH）→ 外电路 → 正极。负极失电子，是负极。</li>
+<li><b>OH⁻</b>：负极 → 电解液 → 正极。负极产生 OH⁻，正极消耗 OH⁻。</li>
+<li><b>内部</b>：氢原子从合金中脱出，在表面与 OH⁻ 结合成水。</li>
+</ul>
+
+<h2>充电时</h2>
+<p>全部反向：电子由正极经外电路流向负极；OH⁻ 由正极经电解液流向负极；负极表面的水得电子，解离出的氢钻进合金。</p>
+
+<div class="note">一句话口诀：<b>放电时 OH⁻ 跟着电子“反向”走</b>——电子在外面从负到正，OH⁻ 在里面也从负到正，两者方向一致，因为溶液里承担电流的是阴离子。</div>
+
+<h2>为什么浓度不变</h2>
+<p>每转移 1 mol 电子，正极消耗 1 mol OH⁻ 并生成 1 mol H₂O，负极消耗 1 mol H₂O 并生成 1 mol OH⁻，两者精确抵消。KOH 的作用只是<b>离子导电</b>，不参与净反应，所以浓度、用量在一颗电芯寿命内基本稳定。这也是它与铅酸最本质的差别。</p>
+
+<p>相关：<a class="wl" href="#elyte">2.3 电解液</a> · <a class="wl" href="#c4">4 核心矛盾</a></p>
+</article>
+
+<article id="p3" data-num="1.2" data-path="工作原理" data-title="氧复合与内压">
+<h1><span class="num">1.2</span>氧复合与内压</h1>
+<p class="lead">密封镍氢电池能做成“免维护”，全靠这一条副反应通路。</p>
+
+<h2>过充时发生什么</h2>
+<p>正极先充满，继续充电时水被氧化析出氧气；氧气穿过隔膜到达负极，在负极表面被吸附氢还原成水。整个过程电能变成热，不产生净气体，所以电池可以密封。</p>
+
+<h2>两个前提</h2>
+<ul>
+<li><b>负极限容、正极过量</b>：设计上负极容量约为正极的 1.5 倍<span class="tag d">待核实</span>，保证充电后期负极仍有未充满的储氢能力去消耗氧。</li>
+<li><b>隔膜必须透气</b>：氧要能从正极一侧穿到负极一侧。所以隔膜选型不能一味追求阻气，重点在耐碱、保液与亲水。</li>
+</ul>
+
+<div class="warn">负极一旦被腐蚀、表面催化能力下降，氧来不及复合，内压就会快速上升，顶开安全阀——这是镍氢电池漏液、干涸、失效的主要通道。详见 <a class="wl" href="#neg-fail">2.1.6 负极指标与失效</a>。</div>
+</article>
+
+<article id="p4" data-num="1.3" data-path="工作原理" data-title="与相近器件的区分">
+<h1><span class="num">1.3</span>与相近器件的区分</h1>
+<p class="lead">三类最易混的电池，各用一句话切开。</p>
+
+<table>
+<tr><th>对比对象</th><th>核心差异</th><th>最容易被问的点</th></tr>
+<tr><td>锂离子电池</td><td>载体是 Li⁺ 嵌入脱出，有机电解液；镍氢是氢原子进出合金，水系 KOH</td><td>两者都叫“摇椅式”，但镍氢的负极为金属氢化物，不是碳</td></tr>
+<tr><td>镍镉电池</td><td>负极活性物质是 Cd/Cd(OH)₂，同构但有毒；镍氢把镉换成储氢合金</td><td>电压平台同为 1.2 V，外形可互换，区别在负极材料</td></tr>
+<tr><td>铅酸电池</td><td>电解液参与净反应，硫酸浓度随荷电态变化；镍氢 KOH 浓度基本不变</td><td>“电解液浓度变不变”是最常见的判别题</td></tr>
+</table>
+
+<div class="warn">教材本章没有专门写“与铅酸/镍镉对比”的小节，上表是按总反应式与已知电极体系归纳的，属<span class="tag d">待核实</span>。若考试按教材原文判分，请以课堂讲授为准。</div>
+</article>
+
+<article id="p2x" data-num="2" data-path="功能位拆解" data-title="功能位总览">
+<h1><span class="num">2</span>功能位拆解</h1>
+<p class="lead">一颗镍氢电芯拆成五个功能位，每个功能位单独一张材料对比表。</p>
+
+<table>
+<tr><th>功能位</th><th>主流方案</th><th>这一位的核心难题</th></tr>
+<tr><td><a class="wl" href="#neg">负极</a></td><td>AB₅ 混合稀土储氢合金</td><td>容量、寿命、成本三者不可兼得</td></tr>
+<tr><td><a class="wl" href="#pos">正极</a></td><td>球形 β-Ni(OH)₂</td><td>β 相容量接近理论上限，α 相在碱中不稳定</td></tr>
+<tr><td><a class="wl" href="#elyte">电解液</a></td><td>KOH 水溶液，约 31 wt%</td><td>浓度与用量必须精确平衡</td></tr>
+<tr><td><a class="wl" href="#sep">隔膜</a></td><td>接枝聚丙烯 / 聚酰胺无纺布</td><td>要亲水保液，又不能挡住氧气</td></tr>
+<tr><td><a class="wl" href="#case">壳体与集流体</a></td><td>镀镍钢筒 + 泡沫镍</td><td>耐碱腐蚀、导电、导热的三角</td></tr>
+</table>
+
+<div class="note">读法：先看每张表里“优点/缺点”两列，再看“选用指标”，最后看“失效模式”。指标是从失效反推出来的，顺序反了会背得很吃力。</div>
+</article>
+
+<article id="neg" data-num="2.1" data-path="功能位拆解/负极" data-title="负极总览">
+<h1><span class="num">2.1</span>负极（储氢合金）<span class="tag k">全章核心</span></h1>
+<p class="lead">教材原话：Ni/MH 电池的核心技术是负极材料——储氢合金。</p>
+
+<h2>一个部件，两个身份</h2>
+<p>它既是<b>储氢容器</b>（体相里装氢），又是<b>电催化剂</b>（表面把水和氢互相转化）。这两个身份对材料的要求是冲突的：装得多需要晶格间隙大、键弱；催化快需要表面活性高、电子导电好；而晶格越不稳定，循环时越容易粉化。</p>
+
+<h2>三步反应</h2>
+<ol>
+<li><b>界面电化学吸附</b>：M + H₂O + e⁻ ⇌ MH<span style="font-size:11px">ab</span> + OH⁻。决定活化难易与倍率性能。</li>
+<li><b>固相扩散</b>：吸附氢进入体相，α 固溶体 → β 氢化物。决定容量利用率。</li>
+<li><b>表面析出</b>：2MH<span style="font-size:11px">ab</span> ⇌ M + H₂。这是自放电与内压的来源，属于要抑制的副反应。</li>
+</ol>
+<p>三步串联，最慢的一步控制整体。实际电极里，界面反应快、体相扩散慢，所以细晶、非晶能提高容量利用率——但细晶又加剧腐蚀，这就是后面所有改性的出发点。</p>
+
+<h2>容量阶梯</h2>
+<table>
+<tr><th>家族</th><th>理论容量<br>(mA·h/g)</th><th>实用容量<br>(mA·h/g)</th><th>定位</th></tr>
+<tr><td>AB₅</td><td>348</td><td>约 330</td><td>商用基本盘</td></tr>
+<tr><td>AB₂</td><td>482</td><td>约 420</td><td>第二代，工程化</td></tr>
+<tr><td>AB₃</td><td>约 400</td><td>360–400</td><td>超晶格新路线</td></tr>
+<tr><td>AB（Ti 系）</td><td>536</td><td>约 350</td><td>实际发挥不足</td></tr>
+<tr><td>A₂B（Mg 基）</td><td>965–1000</td><td>500–870（非晶）</td><td>理论冲刺，寿命短板</td></tr>
+<tr><td>V 基</td><td>1018</td><td>约 500</td><td>平台压过低</td></tr>
+</table>
+<p class="lead" style="font-size:12px">数据取自教材表 2-1 与相关段落。Mg 基实测值随制备方式差异很大，此处给区间。</p>
+
+<p>往下：<a class="wl" href="#neg-ab5">2.1.1 AB₅ 合金</a> · <a class="wl" href="#neg-fam">2.1.2 家族横向对比</a></p>
+</article>
+
+<article id="neg-ab5" data-num="2.1.1" data-path="功能位拆解/负极" data-title="AB₅ 合金与晶体结构">
+<h1><span class="num">2.1.1</span>AB₅ 合金与晶体结构</h1>
+<p class="lead">六方 CaCu₅ 型，A 侧稀土占 1a 位，B 侧镍占 2c 与 3g 位。</p>
+
+<h2>A、B 两类元素的分工</h2>
+<p>A 侧是容易生成稳定氢化物的元素——La、Ce、Pr、Nd、Zr、Ti、Mg、V，原子半径大，负责“抓住氢”；B 侧是氢化物不稳定的元素——Ni、Co、Mn、Al、Fe、Cu、Cr、Zn、Si，原子半径小，负责“让氢放得出来”。<b>合金的储氢能力，本质上是这两类元素键强度的折中。</b></p>
+
+<h2>氢占哪里</h2>
+<p>氢以原子形态占据晶格间隙：八面体间隙（6 配位）与四面体间隙（4 配位）两类，且<b>两个共面的间隙不能同时被占据</b>。吸氢后晶体结构类型不变，只是晶格整体膨胀，体积膨胀率与氢浓度近似成正比。</p>
+
+<h2>LaNi₅ 为什么不能直接用</h2>
+<p>纯 LaNi₅ 吸氢后晶格膨胀大，反复循环产生内应力，颗粒沿晶界开裂、粉化；粉化产生大量新鲜表面，在浓碱中迅速氧化腐蚀，容量衰减很快。教材的结论很直接：<b>LaNi₅ 不适合直接做负极</b>，必须多元合金化。</p>
+
+<h2>非化学计量比</h2>
+<p>把 B/A 比从严格的 5 调到 5.0–5.8，即 Mm(NiCoMnAl)<span style="font-size:11px">x</span>。x 增大时容量上升，但组织均匀性与稳定性变差；x = 5.2 的快淬合金可达 310 mA·h/g，500 次循环保持 79.5%。偏离 1:5 会析出晶界第二相（Mn、AlNi₂ 或富 La 相），适量第二相改善高倍率，过量加速粉化与腐蚀。</p>
+
+<p>相关：<a class="wl" href="#neg-elem">2.1.3 元素分工</a> · <a class="wl" href="#s1">3.1 负极构效</a></p>
+</article>
+
+<article id="neg-fam" data-num="2.1.2" data-path="功能位拆解/负极" data-title="四类合金横向对比">
+<h1><span class="num">2.1.2</span>四类合金横向对比</h1>
+<p class="lead">这一张表决定了“什么场合选什么负极”，也是材料评价题的答题骨架。</p>
+
+<table>
+<tr><th>材料</th><th>优点</th><th>缺点</th><th>定位</th></tr>
+<tr>
+<td><b>AB₅</b><br>混合稀土系</td>
+<td>工艺成熟、动力学好、活化快、平台压适中（0.01–0.05 MPa），与现有电芯体系完全匹配；循环寿命可做到 1500 次以上。</td>
+<td>容量已接近 348 mA·h/g 的理论上限，提升空间小；含 Co 导致成本高；抗粉化依赖钴，降钴就掉寿命。</td>
+<td><span class="tag k">主流</span></td>
+</tr>
+<tr>
+<td><b>AB₂</b><br>Laves 相</td>
+<td>容量约 420 mA·h/g，比 AB₅ 高约 30%；可少用或不用钴，原料成本有优势；高压下稳定性好。</td>
+<td>表面易形成 Zr、Ti 致密氧化膜，活化困难（常需十几周）；高倍率放电性能差；Zr、V 本身也不便宜；对电解液与工艺窗口更敏感。</td>
+<td><span class="tag k">已工程化</span></td>
+</tr>
+<tr>
+<td><b>AB₃</b><br>超晶格</td>
+<td>沿 c 轴堆叠 [AB₅]/[AB₂] 层，储氢量比 AB₅ 高约 25%，AA 型电芯可做到 2500 mA·h，是消费端高容量的现实选择。</td>
+<td>成分与工艺控制复杂，相纯度难保证；专利与产线集中度高；成本高于 AB₅。</td>
+<td><span class="tag d">新路线</span></td>
+</tr>
+<tr>
+<td><b>AB</b><br>Ti 系</td>
+<td>理论容量 536 mA·h/g，原料便宜，抗腐蚀性尚可。</td>
+<td>实际容量只发挥到约 350，平台压偏高、滞后大；活化与倍率均不理想。</td>
+<td><span class="tag d">备选</span></td>
+</tr>
+<tr>
+<td><b>A₂B</b><br>Mg 基</td>
+<td>理论容量极高（约 965–1000 mA·h/g），镁资源丰富、价格低；非晶化后实测可达 500–870。</td>
+<td>Mg 在碱液中活泼，表面 Mg(OH)₂ 疏松不致密，挡不住继续腐蚀；循环几十周容量就明显下降；吸放氢温度高、动力学慢。</td>
+<td><span class="tag d">研究</span></td>
+</tr>
+<tr>
+<td><b>V 基</b><br>固溶体</td>
+<td>理论容量最高（约 1018 mA·h/g），氢扩散系数大。</td>
+<td>氢化物过于稳定，p<span style="font-size:11px">H₂</span> 低至 10⁻⁹ MPa 量级，工作电位下放不出氢；钒溶于碱液，循环稳定性差；价格昂贵。</td>
+<td><span class="tag d">研究</span></td>
+</tr>
+</table>
+
+<div class="note"><b>一句话取舍</b>：AB₅ 赢在“能稳定地反复用”，AB₂/AB₃ 赢在“同样体积装更多”，Mg 基/V 基赢在“理论上限”，输在“能不能反复用”。选型从来不是选容量最大的，而是选综合代价最小的。</div>
+
+<p>相关：<a class="wl" href="#c4">4.2 容量与成本的矛盾</a> · <a class="wl" href="#f1">6.1 应用场景</a></p>
+</article>
+
+<article id="neg-elem" data-num="2.1.3" data-path="功能位拆解/负极" data-title="元素分工：稀土与 B 侧">
+<h1><span class="num">2.1.3</span>元素分工：A 侧稀土与 B 侧取代</h1>
+<p class="lead">商用配方 Mm(NiCoMnAl)₅ 里，四种元素各自负责一件事，改配方就是在改这四件事的配比。</p>
+
+<h2>A 侧：用哪种稀土</h2>
+<table>
+<tr><th>元素</th><th>作用</th><th>代价</th></tr>
+<tr><td>La</td><td>晶胞体积最大，平台压最低，容量基准</td><td>纯 La 昂贵，需用混合稀土（Mm）替代</td></tr>
+<tr><td>Ce</td><td>平台压升高、容量下降，但易生成致密 CeO₂ 保护膜，<b>循环稳定性最好</b></td><td>Ce 单独使用时容量仅约 59 mA·h/g</td></tr>
+<tr><td>Pr</td><td>性能居中，高 Pr 含量时容量与寿命兼顾</td><td>容量随 Pr 含量无单调规律，配方窗口窄</td></tr>
+<tr><td>Nd</td><td><b>活化最快、容量最高（约 307 mA·h/g）</b></td><td>循环稳定性随 Nd 增加而下降</td></tr>
+</table>
+<p>晶胞体积顺序为 Ce &lt; Nd &lt; Pr &lt; La。体积越大，氢化物越不稳定、平台压越低——所以“换稀土”实质是在用晶胞体积调平台压，这是本章最实用的一条规律。</p>
+
+<h2>B 侧：Co、Mn、Al 的分工</h2>
+<table>
+<tr><th>元素</th><th>加它为了什么</th><th>加到什么程度会坏</th></tr>
+<tr><td>Co</td><td>降低合金硬度与吸氢膨胀、抑制 Mn 与 Al 溶出，<b>抗粉化最有效</b></td><td>成本最高的元素；降钴/无钴是产业主线，降多了寿命立刻掉</td></tr>
+<tr><td>Mn</td><td>显著降低平台压（约 0.24 → 0.083 MPa），减小充放电滞后</td><td>易粉化、易在碱中溶出，用量一般控制在 0.3–0.4</td></tr>
+<tr><td>Al</td><td>降低平台压、减小膨胀，表面形成致密氧化膜提高耐蚀性</td><td>容量下降、高倍率变差，用量约 0.1–0.3；占据 3g 位，过量会挤占镍的网络</td></tr>
+<tr><td>Cu</td><td>可替代约一半的钴，降成本</td><td>过量降低高倍率性能</td></tr>
+<tr><td>Fe</td><td>便宜，抗粉化作用接近钴</td><td>在 40 ℃ 以上易钝化，高温性能差</td></tr>
+<tr><td>Si</td><td>作用类似铝，可降平台压</td><td>明显降低功率性能</td></tr>
+</table>
+
+<div class="note"><b>配方逻辑</b>：A 侧定容量与平台压，B 侧定寿命与成本。看到“某合金多加了 Mn”，应当立刻反应出三件事——平台压下降、容量略降、粉化与溶出风险上升。</div>
+</article>
+
+<article id="neg-org" data-num="2.1.4" data-path="功能位拆解/负极" data-title="凝固组织与形貌">
+<h1><span class="num">2.1.4</span>凝固组织与形貌</h1>
+<p class="lead">同一成分，冷却速度不同，寿命能差一倍。</p>
+
+<table>
+<tr><th>制备方式</th><th>冷却速度</th><th>形貌与晶粒</th><th>结果</th></tr>
+<tr><td>常规铸造</td><td>10–100 K/s</td><td>铸锭需破碎，晶粒粗大，成分偏析明显</td><td>成本低；循环约 380 次后容量降至 80%，含钴高时可达 1500 次</td></tr>
+<tr><td>气雾化</td><td>10³–10⁴ K/s</td><td>球形粉，30–40 μm，晶粒约 10 μm</td><td>球形流动性好、填充密度高；300 次保持率由约 70% 提升到约 90%；低钴体系可做 800–1300 次</td></tr>
+<tr><td>单辊快淬</td><td>10⁵–10⁶ K/s</td><td>薄片，30–50 μm，晶粒 1–2 μm</td><td>消除偏析、细化晶粒；380 次提升到 600 次；低钴快淬也能达到高钴铸造的寿命水平</td></tr>
+</table>
+
+<h2>为什么细晶有用</h2>
+<p>晶粒细，氢的扩散路径短，体相不容易“表面饱和而内部空着”，容量利用率提高；晶界多，还能缓冲吸氢膨胀的应力，抑制裂纹沿晶扩展。柱状晶的抗粉化能力优于等轴晶。</p>
+
+<h2>但冷速不是越大越好</h2>
+<div class="warn">冷却速度过大时，活化次数增多、起始容量下降、高倍率性能变差。教材明确写“必须选择合适的冷却速度”，这句话常被当作简答题的得分点——它考的是你有没有把“细化”当成无条件的好事。</div>
+</article>
+
+<article id="neg-surf" data-num="2.1.5" data-path="功能位拆解/负极" data-title="表面处理">
+<h1><span class="num">2.1.5</span>表面处理</h1>
+<p class="lead">体相已经定死之后，剩下的性能几乎都从表面挤出来。</p>
+
+<table>
+<tr><th>手段</th><th>做法与机理</th><th>效果</th></tr>
+<tr><td>热碱处理</td><td>浓碱中溶出表面的 Mn、Al，留下富镍层；表面生成 La(OH)₃ 晶须</td><td>富镍层催化活性高，晶须阻挡进一步腐蚀；活化快、倍率好</td></tr>
+<tr><td>氟化处理</td><td>形成 1–2 μm 的 LaF₃ 层，次表面富镍</td><td>耐蚀性显著提高，但界面电阻上升，需控制厚度</td></tr>
+<tr><td>酸洗</td><td>除去表面稀土氧化物，造出微裂纹增加反应位点</td><td>活化改善；过度酸洗损失有效容量</td></tr>
+<tr><td>化学镀</td><td>镀 Cu / Ni / Co 层</td><td>保护基体 + 提供集流通道 + 促进氢扩散，一举三得</td></tr>
+<tr><td>机械包覆 Co</td><td>表面包覆约 20% 的钴</td><td>500 次循环容量仅降约 10%，未包覆者降 50% 以上</td></tr>
+<tr><td>化学还原</td><td>KBH₄ 还原形成富镍表面</td><td>400 次循环保持率由 70% 提升到 81.5%</td></tr>
+<tr><td>有机/贵金属修饰</td><td>聚苯胺等导电高分子成膜</td><td>自放电率由约 35% 降到约 25%</td></tr>
+</table>
+
+<div class="warn"><b>过度处理反而有害</b>：腐蚀过度会消耗有效储氢材料、抬高界面电阻、降低高倍率性能。教材对“长时间碱处理”有明确的反向结论——处理不是越狠越好，这也是常见陷阱题。</div>
+</article>
+
+<article id="neg-fail" data-num="2.1.6" data-path="功能位拆解/负极" data-title="选用指标与失效模式">
+<h1><span class="num">2.1.6</span>选用指标与失效模式</h1>
+<p class="lead">教材对负极提了六条要求，每一条都对应一个具体的坏法。</p>
+
+<table>
+<tr><th>指标</th><th>要求</th><th>不达标时坏在哪</th></tr>
+<tr><td>可逆容量</td><td>越高越好，AB₅ 约 330 mA·h/g 已是实用上限</td><td>容量不足，电芯能量密度上不去</td></tr>
+<tr><td>平台压</td><td>0.01–0.05 MPa 区间最合适</td><td>过低放不出氢（V 基）；过高充不进去（Ti 系）</td></tr>
+<tr><td>抗氧化性</td><td>在氢阳极氧化电位区间内不被氧化</td><td>过充时正极析氧把合金氧化，造成不可逆损坏</td></tr>
+<tr><td>耐碱蚀</td><td>组分在浓碱中化学状态稳定</td><td>Mn、Al 溶出，表面疏松，容量与寿命同时下降</td></tr>
+<tr><td>抗粉化</td><td>反复吸放氢后不碎裂</td><td>颗粒开裂→新表面→加速腐蚀→容量骤降</td></tr>
+<tr><td>导电导热</td><td>电子导电好、导热好</td><td>内阻大、大电流性能差、局部过热</td></tr>
+</table>
+
+<h2>失效链条</h2>
+<p><b>吸氢膨胀 → 颗粒粉化 → 新鲜表面暴露 → 碱液腐蚀、Mn/Al 溶出 → 储氢能力与氧复合能力同时下降 → 内压升高 → 安全阀开启 → 漏液、干涸。</b></p>
+<p>这条链解释了为什么负极要过量 1.5 倍：不是为容量，是给氧复合留出催化余量。也解释了为什么隔膜必须透气——它得让氧过去。</p>
+
+<div class="note">答题时把这条链写出来，比罗列“抗粉化、耐腐蚀”几个形容词得分高得多，因为它展示了因果。</div>
+</article>
+
+<article id="pos" data-num="2.2" data-path="功能位拆解/正极" data-title="正极总览">
+<h1><span class="num">2.2</span>正极（氢氧化镍）</h1>
+<p class="lead">只做一件事：Ni²⁺ ⇌ Ni³⁺ 的法拉第反应。难点全在晶体怎么摆。</p>
+
+<p>正极活性物质是 Ni(OH)₂，充电时氧化成 NiOOH，放电时还原回来，理论容量约 289 mA·h/g。反应本身极简单，但 Ni(OH)₂ 存在多种晶型与形貌，每一种的电化学行为差别很大，于是正极材料的问题变成了<b>晶体工程问题</b>。</p>
+
+<h2>正极的三个约束</h2>
+<ul>
+<li><b>堆密度</b>：电芯体积有限，球形高密度颗粒能多装料，直接决定体积能量密度。</li>
+<li><b>晶型稳定性</b>：β 相在碱中稳定但容量有上限；α 相容量高却在浓碱中会转成 β，体积变化大。</li>
+<li><b>过充耐受</b>：过充会生成 γ-NiOOH，体积膨胀约 44%，导致电极开裂、掉粉。</li>
+</ul>
+
+<p>往下：<a class="wl" href="#pos-cry">2.2.1 四种晶型</a> · <a class="wl" href="#pos-mor">2.2.2 形貌与添加剂</a></p>
+</article>
+
+<article id="pos-cry" data-num="2.2.1" data-path="功能位拆解/正极" data-title="四种晶型：β / α / γ">
+<h1><span class="num">2.2.1</span>四种晶型：β / α / γ</h1>
+<p class="lead">一个“±15% 与 +44%”就能带出全部结论。</p>
+
+<table>
+<tr><th>相</th><th>结构特征</th><th>优点</th><th>缺点</th></tr>
+<tr>
+<td>β-Ni(OH)₂</td>
+<td>六方层状，层间无插层物，结构致密</td>
+<td>在浓碱中稳定、堆密度高、工艺成熟；<b>商用主流</b></td>
+<td>理论容量已接近上限；过充时转成 γ 相会大幅膨胀</td>
+</tr>
+<tr>
+<td>α-Ni(OH)₂</td>
+<td>层间插入水分子与阴离子，层间距大</td>
+<td>理论容量高于 β 相，反应可逆性好</td>
+<td>在强碱中长期不稳定，会逐渐转成 β 相并伴随结构重组</td>
+</tr>
+<tr>
+<td>β-NiOOH</td>
+<td>充电态，层间质子脱出</td>
+<td>与 β-Ni(OH)₂ 之间体积变化约 −15%，较小</td>
+<td>继续过充会转成 γ 相</td>
+</tr>
+<tr>
+<td>γ-NiOOH</td>
+<td>层间插入 K⁺ 与水，层间距显著增大</td>
+<td>平均氧化态高，理论容量高</td>
+<td>体积膨胀可达 44%，导致电极开裂、掉粉、寿命骤降</td>
+</tr>
+</table>
+
+<h2>三条转换关系</h2>
+<ol>
+<li>β-Ni(OH)₂ ⇌ β-NiOOH：正常充放电，体积变化约 −15%，可逆性好。</li>
+<li>β-NiOOH → γ-NiOOH：过充时发生，膨胀 44%，是正极失效的主因。</li>
+<li>α-Ni(OH)₂ → β-Ni(OH)₂：在浓碱中自发转变，所以 α 相的高容量难以长期兑现。</li>
+</ol>
+
+<div class="warn">教材表 2-3 中 β-Ni(OH)₂ 的氧化态印作 +2.25，与化学式不自洽；β-NiOOH 的 c₀ 在 0.486 与 0.484 两处不一致。这类印刷疑点若出现在计算题里，以课堂数据为准，<span class="tag d">待核实</span>。</div>
+</article>
+
+<article id="pos-mor" data-num="2.2.2" data-path="功能位拆解/正极" data-title="形貌与添加剂">
+<h1><span class="num">2.2.2</span>形貌与添加剂</h1>
+<p class="lead">既然 β 相稳定但容量有限，产业就在“怎么把 β 相做得更密、更细、更好用”上做文章。</p>
+
+<h2>球形高密度</h2>
+<p>用球形 β-Ni(OH)₂ 替代不规则粉体，振实密度提高，同样体积能装更多活性物质；球形颗粒流动性好，涂布均匀，极片一致性高。代价是对制备工艺（沉淀结晶条件）要求苛刻。</p>
+
+<h2>微晶细化</h2>
+<p>把晶粒做细、比表面适度提高，可以改善大电流下的质子扩散，提高活性物质利用率；但比表面过大又会加剧过充时的析氧与自放电。这是一个典型的“活性↔寿命”折中。</p>
+
+<h2>钴的作用</h2>
+<table>
+<tr><th>形式</th><th>作用</th><th>问题</th></tr>
+<tr><td>Co 或 CoO 添加</td><td>在碱中溶解后沉积于 Ni(OH)₂ 表面，形成导电网络，显著提高放电深度与倍率</td><td>钴贵；分布不均时局部电阻大</td></tr>
+<tr><td>Co 包覆</td><td>表面导电层更均匀，利用率更高</td><td>工艺复杂、成本上升</td></tr>
+<tr><td>Zn、Cd 等替代</td><td>提高过充时析氧电位，抑制 γ 相生成</td><td>Cd 有毒，已受限制；Zn 过量降低容量</td></tr>
+</table>
+
+<div class="note">正极的选材逻辑与负极不同：负极在“装多少氢”上做文章，正极在“同样容量的材料怎么摆得更密、更导电、更抗过充”上做文章。</div>
+</article>
+
+<article id="pos-fail" data-num="2.2.3" data-path="功能位拆解/正极" data-title="正极指标与失效模式">
+<h1><span class="num">2.2.3</span>正极指标与失效模式</h1>
+<p class="lead">正极通常是限容的一端，所以它的失效直接等于电芯失效。</p>
+
+<table>
+<tr><th>指标</th><th>要求</th><th>不达标时坏在哪</th></tr>
+<tr><td>堆密度</td><td>越高越好，球形料优先</td><td>体积能量密度上不去，同容量电芯更大</td></tr>
+<tr><td>晶型稳定性</td><td>充放电循环中不向 γ 相漂移</td><td>膨胀 44%，极片开裂、掉粉、内阻上升</td></tr>
+<tr><td>导电性</td><td>加入 Co 等导电剂形成网络</td><td>活性物质利用率低，放电深度不足</td></tr>
+<tr><td>析氧电位</td><td>越高越好，抑制过充析氧</td><td>过充时氧气大量产生，内压升高、负极被氧化</td></tr>
+<tr><td>杂质控制</td><td>Fe、Ca、Mg 等严格控制</td><td>杂质催化析氧、加速自放电</td></tr>
+</table>
+
+<div class="note">设计上让<b>正极限容、负极过量</b>，正极成为容量瓶颈；这样过充时正极先析氧，而负极还有余量去复合。这个安排同时保护了两端。</div>
+</article>
+
+<article id="elyte" data-num="2.3" data-path="功能位拆解" data-title="电解液">
+<h1><span class="num">2.3</span>电解液（KOH 水溶液）</h1>
+<p class="lead">约 31 wt% 的 KOH，浓度与用量必须精确平衡。</p>
+
+<table>
+<tr><th>选项</th><th>优点</th><th>缺点</th></tr>
+<tr><td>KOH 水溶液 <span class="tag k">主流</span></td><td>电导率高（同浓度下优于 NaOH）、成本低、对镍电极相容性好</td><td>强腐蚀性；吸收 CO₂ 生成碳酸盐使性能下降</td></tr>
+<tr><td>NaOH 水溶液</td><td>腐蚀性稍弱，低温下碳酸盐溶解度较好</td><td>电导率低于 KOH，高倍率性能略差</td></tr>
+<tr><td>加入 LiOH 的 KOH</td><td>提高充电效率与高温性能，抑制 γ 相生成</td><td>锂盐成本高，浓度需精确控制</td></tr>
+</table>
+
+<h2>浓度的两面性</h2>
+<p>浓度高，电导率与氧复合速率提高，但会加剧合金的腐蚀与膨胀；浓度低，腐蚀减轻，但内阻上升、容量下降。所以“31 wt%”不是随意取的数，而是电导、腐蚀、寿命三者的折中点。</p>
+
+<div class="note">这是本章最反直觉的一条：<b>电解液浓度在充放电过程中基本不变</b>，但它在一颗电芯的寿命里会因为副反应（腐蚀、碳酸盐化）慢慢被消耗。前者是反应式决定的，后者是失效决定的，两件事不要混。</div>
+</article>
+
+<article id="sep" data-num="2.4" data-path="功能位拆解" data-title="隔膜">
+<h1><span class="num">2.4</span>隔膜</h1>
+<p class="lead">三个互相打架的要求：隔绝电子、保住电解液、别挡住氧气。</p>
+
+<table>
+<tr><th>材料</th><th>优点</th><th>缺点</th></tr>
+<tr><td>接枝聚丙烯无纺布 <span class="tag k">主流</span></td><td>接枝后永久亲水，保液好；耐碱、机械强度高；可抑制自放电</td><td>需接枝改性，工艺复杂；厚度与孔隙率难兼顾</td></tr>
+<tr><td>聚酰胺（尼龙）无纺布</td><td>亲水性天然好、吸液快、成本低</td><td>在浓碱中易水解降解，且会加剧自放电，寿命短</td></tr>
+<tr><td>磺化聚丙烯</td><td>亲水性与耐碱性兼顾，自放电低</td><td>成本较高，工艺窗口窄</td></tr>
+<tr><td>复合膜（PP + 亲水层）</td><td>机械强度与保液性可分别优化</td><td>层间结合与厚度控制难度大</td></tr>
+</table>
+
+<h2>为什么必须“透气”</h2>
+<p>过充时正极析出的氧要穿过隔膜到负极复合。如果隔膜把氧挡住，内压会迅速升高顶开安全阀。所以隔膜的关键指标不是“阻气”，而是<b>透气、亲水、耐碱、抑自放电</b>四者的平衡。</p>
+
+<h2>失效模式</h2>
+<p>干涸是最直接的一种：电解液被消耗或分布不均，隔膜局部失液，内阻骤升，容量跳水。氨类杂质捕获能力不足时，自放电也会明显上升。</p>
+</article>
+
+<article id="case" data-num="2.5" data-path="功能位拆解" data-title="壳体与集流体">
+<h1><span class="num">2.5</span>壳体与集流体</h1>
+<p class="lead">不参与反应，但决定内阻、散热和能不能密封。</p>
+
+<table>
+<tr><th>部件</th><th>主流方案</th><th>作用</th><th>关键要求</th></tr>
+<tr><td>负极集流体</td><td>泡沫镍</td><td>三维骨架，承载活性物质并集流</td><td>孔隙率与面密度平衡：孔隙高则装料多但强度低</td></tr>
+<tr><td>正极集流体</td><td>发泡镍或穿孔镀镍钢带</td><td>集流、支撑</td><td>耐氧化（正极电位高）、与活性物质接触电阻低</td></tr>
+<tr><td>壳体</td><td>镀镍钢筒（AA/AAA 等）</td><td>密封、承压、导热</td><td>耐碱腐蚀、与密封圈匹配、能承受内压</td></tr>
+<tr><td>密封圈</td><td>耐碱橡胶/尼龙</td><td>绝缘与密封</td><td>耐碱、耐老化、压缩永久变形小</td></tr>
+</table>
+
+<div class="warn">壳体与集流体在教材中着墨不多，多作为结构件带过。若要深挖（如镀层厚度、焊接工艺），属于电芯工程范畴，超出本章范围。<span class="tag d">待核实</span></div>
+</article>
+
+<article id="s1" data-num="3.1" data-path="构效关系" data-title="负极：间隙与稳定性">
+<h1><span class="num">3.1</span>负极：间隙位与结构稳定性</h1>
+<p class="lead">容量取决于“能塞进多少氢”，寿命取决于“塞进去再拿出来之后结构还站不站得住”。</p>
+
+<table>
+<tr><th>材料</th><th>结构特征</th><th>优点</th><th>缺点</th></tr>
+<tr><td>AB₅</td><td>六方 CaCu₅ 型，间隙位数量有限但分布均匀</td><td>结构稳定、动力学好、循环寿命长</td><td>间隙位已被“用满”，容量封顶在 348</td></tr>
+<tr><td>AB₂</td><td>Laves 相（C14 六方 / C15 立方），间隙位更多</td><td>容量高、可少钴、成本有优势</td><td>间隙位多也更“松”，吸氢膨胀大，需靠合金化稳住</td></tr>
+<tr><td>AB₃</td><td>[AB₅]/[AB₂] 沿 c 轴堆叠的超晶格</td><td>兼具两类间隙，储氢量比 AB₅ 高约 25%</td><td>层堆叠易出错，相纯度控制难</td></tr>
+<tr><td>Mg 基</td><td>轻元素为主，理论含氢量极高</td><td>理论容量近 1000</td><td>Mg-H 键过强、放氢难；碱中腐蚀快</td></tr>
+<tr><td>V 基</td><td>体心立方固溶体，氢扩散快</td><td>理论容量最高、动力学好</td><td>氢化物过稳，平台压极低，工作窗口内放不出氢</td></tr>
+</table>
+
+<div class="note"><b>构效逻辑</b>：间隙位的数量与稳定性，同时决定了“能存多少氢”和“反复吸放后结构塌不塌”。间隙多则容量高，但间隙大意味着金属-氢键弱、晶格膨胀大，循环时更容易粉化——这就是容量与寿命无法同时最优的结构根源。</div>
+
+<h2>反例与边界</h2>
+<p>AB₂ 的间隙位比 AB₅ 多，理论上更不稳定；但工程上用 Zr/Ti 部分替代、并控制 C14/C15 相比例后，其循环寿命可以追上 AB₅。说明<b>“结构决定性能”不是宿命，合金化可以在同一结构类型内重新分配键强度</b>。</p>
+</article>
+
+<article id="s2" data-num="3.2" data-path="构效关系" data-title="正极：层间距与膨胀">
+<h1><span class="num">3.2</span>正极：层间距决定膨胀与容量</h1>
+<p class="lead">同一元素、同一价态变化，差别只在层间插了什么。</p>
+
+<table>
+<tr><th>材料</th><th>结构特征</th><th>优点</th><th>缺点</th></tr>
+<tr><td>β-Ni(OH)₂</td><td>层间无插层物，层间距小</td><td>致密、堆密度高、碱中稳定</td><td>容量接近上限，过充易转 γ 相</td></tr>
+<tr><td>α-Ni(OH)₂</td><td>层间插入水与阴离子，层间距大</td><td>理论容量高、质子传输快</td><td>碱中向 β 相转变，结构重组</td></tr>
+<tr><td>球形高密度</td><td>一次颗粒团聚成球，振实密度高</td><td>体积能量密度高、涂布均匀</td><td>比表面减小，大电流下利用率下降</td></tr>
+<tr><td>微晶细化</td><td>晶粒细小、晶界多</td><td>质子扩散路径短，活性物质利用率高</td><td>比表面大，析氧与自放电加剧</td></tr>
+</table>
+
+<div class="note"><b>构效逻辑</b>：层间距越大，能容纳的质子与电荷补偿离子越多，理论容量越高；但层间一旦插入 K⁺ 与水（γ 相），体积随之膨胀 44%，颗粒开裂。所以正极的容量提升，本质是在“把层撑开”与“别撑裂”之间找临界点。</div>
+</article>
+
+<article id="s3" data-num="3.3" data-path="构效关系" data-title="隔膜：亲水性与孔径">
+<h1><span class="num">3.3</span>隔膜：表面化学决定保液与自放电</h1>
+<p class="lead">基体都是聚烯烃，差别全在表面接了什么基团。</p>
+
+<table>
+<tr><th>材料</th><th>结构特征</th><th>优点</th><th>缺点</th></tr>
+<tr><td>接枝 PP</td><td>聚丙烯骨架上接亲水基团</td><td>永久亲水、保液好、耐碱、抑自放电</td><td>接枝均匀性难控，成本高</td></tr>
+<tr><td>聚酰胺</td><td>酰胺键天然亲水</td><td>吸液快、成本低</td><td>酰胺键在浓碱中水解，寿命短；促自放电</td></tr>
+<tr><td>磺化 PP</td><td>引入磺酸基</td><td>亲水与耐碱兼顾</td><td>工艺窗口窄</td></tr>
+</table>
+
+<div class="note"><b>构效逻辑</b>：亲水基团决定电解液能不能被“锁”在孔隙里（保液），孔径与曲折度决定离子传输与氧气穿透的效率。亲水性不足→干涸；孔径过小→氧复合受阻→内压升高。两个失效方向相反，所以隔膜指标必须成对设计。</div>
+</article>
+
+<article id="c4" data-num="4" data-path="核心矛盾" data-title="四组矛盾与优化">
+<h1><span class="num">4</span>核心矛盾与优化</h1>
+<p class="lead">全章的材料演进，就是在四组矛盾里反复挪动平衡点。</p>
+
+<h2>矛盾一：储氢容量 ↔ 循环稳定性</h2>
+<p>容量高的合金间隙位多、晶格膨胀大，循环中易粉化；稳定性好的合金间隙位已被占满，容量封顶。</p>
+<p><b>手段</b>：多元合金化（Mn/Al/Fe 替 Ni、部分替 Co）、非化学计量比、快淬细化晶粒、表面包覆。</p>
+
+<h2>矛盾二：高容量 ↔ 成本（钴替代）</h2>
+<p>钴是抗粉化最有效的元素，也是最贵的。降钴能立刻降成本，但寿命同步下降。</p>
+<p><b>手段</b>：Cu/Fe 部分替代 Co、低钴配快淬工艺补寿命、表面包覆钴替代体相加钴。</p>
+
+<h2>矛盾三：正极堆密度 ↔ 活性</h2>
+<p>球形高密度料装得多，但比表面小、大电流下利用率下降；微晶细化活性好，却加剧析氧与自放电。</p>
+<p><b>手段</b>：球形 + 表面包覆 Co、控制粒径分布、添加 Zn/Cd 提高析氧电位。</p>
+
+<h2>矛盾四：高温充电效率 ↔ 容量</h2>
+<p>高温下析氧反应加剧，充电效率下降；提高析氧电位的手段往往牺牲容量。</p>
+<p><b>手段</b>：电解液加 LiOH、正极添加 Ca/Zn 等、负极表面改性提高复合速率。</p>
+
+<div class="note"><b>演进主线</b>：在“容量—寿命—成本”三角里找平衡。AB₅ 守商用基本盘，靠工艺与表面工程把寿命做足；AB₂/AB₃ 冲高容量，但必须解决活化、倍率与工艺一致性；Mg 基/V 基是理论储备，卡在腐蚀与平台压。</div>
+
+<h2>量化权衡点</h2>
+<ul>
+<li>Mn 超过约 0.4：粉化与溶出明显加剧。</li>
+<li>Al 超过约 0.3：容量与高倍率同时下降。</li>
+<li>非化学计量 x 超过约 5.4：组织均匀性变差，第二相过量。</li>
+<li>冷却速度过高：活化次数增多、起始容量下降。</li>
+</ul>
+</article>
+
+<article id="m1" data-num="5.1" data-path="制造与回收" data-title="制造工序">
+<h1><span class="num">5.1</span>制造：工序如何决定性能</h1>
+<p class="lead">本章没有独立的“制造工艺”章节，只有散落在材料各节里的工序性内容，这里按工序链归拢。</p>
+
+<table>
+<tr><th>工序</th><th>关键参数</th><th>影响的性能</th></tr>
+<tr><td>合金熔炼</td><td>成分、B/A 比、杂质</td><td>容量、平台压、第二相种类</td></tr>
+<tr><td>凝固（铸造/气雾化/快淬）</td><td>冷却速度 10²–10⁶ K/s</td><td>晶粒尺寸、偏析、抗粉化、活化难易</td></tr>
+<tr><td>热处理</td><td>温度、时间、气氛</td><td>相组成、消除内应力、均匀性</td></tr>
+<tr><td>制粉与分级</td><td>粒径分布</td><td>填充密度、比表面、腐蚀速率</td></tr>
+<tr><td>表面处理</td><td>碱浓度/温度、氟化时间、镀层厚度</td><td>活化、倍率、耐蚀、自放电</td></tr>
+<tr><td>正极制备</td><td>球形 Ni(OH)₂ 粒径、Co 添加方式</td><td>堆密度、导电性、利用率</td></tr>
+<tr><td>极片与装配</td><td>涂布面密度、压实、注液量</td><td>内阻、保液、一致性</td></tr>
+<tr><td>化成</td><td>充放电制度、温度</td><td>活化程度、首次效率、内压</td></tr>
+</table>
+
+<div class="warn">教材的制造内容集中在前四道（尤其是凝固组织与表面处理），极片、装配、化成几乎没有展开。凡涉及具体工艺窗口的数值，本章无据，标注<span class="tag d">待核实</span>。</div>
+</article>
+
+<article id="m2" data-num="5.2" data-path="制造与回收" data-title="回收">
+<h1><span class="num">5.2</span>回收</h1>
+<p class="lead">本章正文未涉及回收，此处只写能从材料体系推出的结论，不外推具体工艺。</p>
+
+<h2>可回收的价值点</h2>
+<ul>
+<li><b>镍</b>：正极 Ni(OH)₂/NiOOH、集流体泡沫镍、壳体镀镍层，是回收的主要经济驱动。</li>
+<li><b>钴</b>：负极 AB₅ 中的钴含量虽低，但单价高，是湿法回收的重点。</li>
+<li><b>稀土</b>：La、Ce、Pr、Nd 混合稀土，分离难度大但价值高。</li>
+</ul>
+
+<h2>回收难点（由材料性质推出）</h2>
+<ul>
+<li>负极是合金粉，与泡沫镍骨架、电解液残渣混在一起，机械分选困难。</li>
+<li>KOH 电解液强腐蚀，拆解需先中和，否则损伤设备并产生废液。</li>
+<li>稀土与镍、钴化学性质相近，湿法分离流程长、试剂消耗大。</li>
+</ul>
+
+<div class="warn">教材本章没有回收章节，上述内容属体系层推演，<b>不能作为教材引用</b>。若需完整回收工艺，应查阅电池回收专题章节。<span class="tag d">待核实</span></div>
+</article>
+
+<article id="f1" data-num="6" data-path="应用前景" data-title="应用与天花板">
+<h1><span class="num">6</span>应用前景</h1>
+<p class="lead">被锂电挤出消费电子，但在混动与特定场景守住了阵地。</p>
+
+<h2>场景与理由</h2>
+<table>
+<tr><th>场景</th><th>为什么还用它</th><th>压力</th></tr>
+<tr><td>HEV 混动</td><td>功率密度高、耐过充过放、宽温域、安全性好、回收体系成熟</td><td>锂电成本下降，份额被挤压</td></tr>
+<tr><td>消费电子（AA/AAA）</td><td>与碱性电池同形可互换、1.2 V 平台稳定</td><td>基本被锂电与碱性电池取代</td></tr>
+<tr><td>储能/备用电源</td><td>耐滥用、维护简单</td><td>磷酸铁锂价格优势明显</td></tr>
+<tr><td>电动工具</td><td>大电流放电能力强</td><td>高倍率锂电替代</td></tr>
+</table>
+
+<h2>性能天花板</h2>
+<p>AB₅ 的 330 mA·h/g 已接近 348 的理论值，正极 β 相也接近上限，两者叠加使电芯能量密度难以再大幅提升。想突破只有换家族（AB₂/AB₃）或换体系（锂电）。</p>
+
+<div class="warn">教材本章对市场与应用着墨很少，上表部分内容属产业常识补充，非教材原文。<span class="tag d">待核实</span></div>
+</article>
+
+<article id="g7" data-num="7" data-path="未涵盖" data-title="书上有但未涵盖">
+<h1><span class="num">7</span>书上有但方法论未涵盖</h1>
+<p class="lead">这一层是覆盖度审计：把前六层装不下的内容列出来，并判断该不该升级为固定层。</p>
+
+<table>
+<tr><th>内容</th><th>为什么装不进前六层</th><th>建议</th></tr>
+<tr><td>PCT 曲线与热力学（ΔH、平台压的测定）</td><td>属于表征方法与热力学，既不是材料选型也不是构效</td><td><b>建议升级</b>：它是理解“平台压为什么是关键指标”的唯一入口</td></tr>
+<tr><td>储氢合金的吸放氢机理（α→β 相变、氢扩散系数）</td><td>机理细节，方法论明确要求“不写推导”</td><td>保留为附注，答题需要时展开</td></tr>
+<tr><td>晶体结构测定（XRD、晶格常数 a、c、c₀）</td><td>表征手段，属于工具层</td><td>附注</td></tr>
+<tr><td>电化学测试（循环伏安、交流阻抗、倍率测试）</td><td>评价方法，不属于材料属性</td><td>附注；若考实验题则需单列一层</td></tr>
+<tr><td>电池标准与安全性（内压、安全阀、过充过放测试）</td><td>标准与安全，跨材料层</td><td>附注</td></tr>
+<tr><td>发展历史（Ni-Fe → Ni-Cd → Ni-MH）</td><td>时间线，与材料选型无直接因果</td><td>可略，但有助于理解“为什么是 AB₅”</td></tr>
+<tr><td>与其他电池体系的横向对比</td><td>本章无专段，方法论未设“竞品”字段</td><td><b>建议升级</b>为“6.2 竞争体系”，否则应用前景缺参照</td></tr>
+</table>
+
+<div class="note">审计结论：本章的知识结构并不完全落在“材料—性能”这一条轴上，<b>热力学（PCT）与表征方法</b>是两块被方法论切掉的实质内容。前者影响理解，后者影响答题，建议至少把 PCT 提升为第 1 层的子条目。</div>
+</article>
+
+<!--A-->
+    </div>
+  </div>
+</main>
+</div>
+<div class="toolbar">
+  <button id="btnAll">展开全部</button>
+  <button onclick="window.print()">打印</button>
+</div>
+<script>
+(function(){
+  var doc = document.getElementById('doc');
+  var arts = Array.prototype.slice.call(doc.querySelectorAll('article'));
+  var rootUl = document.querySelector('#tree > ul');
+  var crumb = document.getElementById('crumb');
+  var q = document.getElementById('q');
+  var hits = document.getElementById('hits');
+  var btnAll = document.getElementById('btnAll');
+  var allMode = false;
+
+  function ensureGroup(parentUl, name){
+    var lis = parentUl.children;
+    for (var i=0;i<lis.length;i++){
+      if (lis[i].dataset.group === name) return lis[i].querySelector('ul');
+    }
+    var li = document.createElement('li');
+    li.dataset.group = name;
+    var g = document.createElement('span');
+    g.className = 'g';
+    g.textContent = name;
+    var ul = document.createElement('ul');
+    li.appendChild(g); li.appendChild(ul);
+    parentUl.appendChild(li);
+    return ul;
+  }
+
+  arts.forEach(function(a){
+    var segs = a.dataset.path.split('/');
+    var ul = rootUl;
+    segs.forEach(function(s){ ul = ensureGroup(ul, s); });
+    var li = document.createElement('li');
+    var link = document.createElement('a');
+    link.href = '#' + a.id;
+    link.dataset.s = (a.dataset.num + ' ' + a.dataset.title + ' ' + a.dataset.path).toLowerCase();
+    if (a.dataset.num){
+      var n = document.createElement('span');
+      n.className = 'n'; n.textContent = a.dataset.num;
+      link.appendChild(n);
+    }
+    link.appendChild(document.createTextNode(a.dataset.title));
+    li.appendChild(link);
+    ul.appendChild(li);
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tree a'));
+
+  function show(id){
+    var target = document.getElementById(id);
+    if (!target) target = arts[0];
+    if (q.value){
+      q.value = '';
+      hits.textContent = '';
+      links.forEach(function(l){ l.parentElement.style.display = ''; });
+      Array.prototype.forEach.call(document.querySelectorAll('#tree li[data-group]'), function(li){ li.style.display = ''; });
+    }
+    allMode = false;
+    doc.classList.remove('all');
+    btnAll.textContent = '展开全部';
+    arts.forEach(function(a){ a.classList.toggle('on', a === target); });
+    links.forEach(function(l){
+      l.classList.toggle('on', l.getAttribute('href') === '#' + target.id);
+    });
+    var segs = target.dataset.path.split('/');
+    crumb.innerHTML = '';
+    segs.forEach(function(s){
+      var b = document.createElement('span'); b.textContent = s; crumb.appendChild(b);
+      var sep = document.createElement('span'); sep.textContent = '›'; crumb.appendChild(sep);
+    });
+    var cur = document.createElement('b'); cur.textContent = target.dataset.title;
+    crumb.appendChild(cur);
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', function(){
+    show(decodeURIComponent(location.hash.slice(1)));
+  });
+
+  q.addEventListener('input', function(){
+    var v = q.value.trim().toLowerCase();
+    var count = 0;
+    links.forEach(function(l){
+      var hit = !v || l.dataset.s.indexOf(v) > -1;
+      l.parentElement.style.display = hit ? '' : 'none';
+      if (hit) count++;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#tree li[data-group]'), function(li){
+      var visible = Array.prototype.filter.call(li.querySelectorAll('a'), function(x){
+        return x.parentElement.style.display !== 'none';
+      });
+      li.style.display = (visible.length || !v) ? '' : 'none';
+    });
+    hits.textContent = v ? count + ' 条匹配' : '';
+  });
+
+  q.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){
+      var first = links.filter(function(l){ return l.parentElement.style.display !== 'none'; })[0];
+      if (first) location.hash = first.getAttribute('href').slice(1);
+    }
+  });
+
+  btnAll.addEventListener('click', function(){
+    allMode = !allMode;
+    doc.classList.toggle('all', allMode);
+    btnAll.textContent = allMode ? '收起' : '展开全部';
+    if (!allMode) show(location.hash.slice(1) || arts[0].id);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+  });
+
+  show(decodeURIComponent(location.hash.slice(1)) || arts[0].id);
+})();
+</script>
+</body>
+</html>
